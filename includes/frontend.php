@@ -84,7 +84,17 @@ function mb_gt_resolve_lang() {
 				return empty( $available ) ? $parts[0] : $candidate;
 			}
 		}
-		// Prova anche varianti regionali: "en" -> "en-us", "en-gb"...
+		// Varianti regionali: prima quelle generiche ("de-de", "en-us", "en-gb"),
+		// poi la prima disponibile. Evita per es. en_GB -> en-au (policy australiane).
+		$prefer = array( $parts[0] . '-' . $parts[0] );
+		if ( 'en' === $parts[0] ) {
+			$prefer = array( 'en-gb' === $locale ? 'en-gb' : 'en-us', 'en-us', 'en-gb' );
+		}
+		foreach ( $prefer as $code ) {
+			if ( isset( $available[ $code ] ) ) {
+				return $code;
+			}
+		}
 		foreach ( array_keys( $available ) as $code ) {
 			if ( 0 === strpos( $code, $parts[0] . '-' ) ) {
 				return $code;

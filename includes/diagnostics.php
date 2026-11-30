@@ -186,21 +186,74 @@ function mb_gt_hfcm_gtm_snippets() {
 }
 
 /**
- * Conta GTM e gtag diretti in un HTML.
+ * ID dei gtag.js inseriti direttamente nella pagina (fuori da GTM).
  *
  * @param string $html HTML della pagina.
- * @return array ids, loaders, gtag, dup.
+ * @return array Es. array( 'AW-16481231912', 'G-ABC123' ).
+ */
+function mb_gt_gtag_ids( $html ) {
+	preg_match_all( '#googletagmanager\.com/gtag/js\?id=((?:G|AW|UA|DC)-[A-Za-z0-9]+)#', (string) $html, $m );
+	return array_values( array_unique( array_map( 'strtoupper', $m[1] ) ) );
+}
+
+/**
+ * gtag.js inseriti volutamente da plugin noti: ID => nome del plugin.
+ * Google for WooCommerce mette la conversione acquisto (AW-...), Site Kit GA4/Ads.
+ * Altri ID si aggiungono con il filtro mb_gt_expected_gtag_ids.
+ *
+ * @return array
+ */
+function mb_gt_expected_gtag_ids() {
+	$known = array();
+	if ( defined( 'WC_GLA_VERSION' ) || class_exists( 'Automattic\WooCommerce\GoogleListingsAndAds\PluginFactory' ) ) {
+		$action = get_option( 'gla_ads_conversion_action' );
+		if ( is_array( $action ) && ! empty( $action['conversion_id'] ) ) {
+			$known[ strtoupper( $action['conversion_id'] ) ] = 'Google for WooCommerce';
+		}
+	}
+	if ( defined( 'GOOGLESITEKIT_VERSION' ) ) {
+		$ga4 = get_option( 'googlesitekit_analytics-4_settings' );
+		if ( is_array( $ga4 ) && ! empty( $ga4['measurementID'] ) ) {
+			$known[ strtoupper( $ga4['measurementID'] ) ] = 'Site Kit by Google';
+		}
+		$ads = get_option( 'googlesitekit_ads_settings' );
+		if ( is_array( $ads ) && ! empty( $ads['conversionID'] ) ) {
+			$known[ strtoupper( $ads['conversionID'] ) ] = 'Site Kit by Google';
+		}
+	}
+	return (array) apply_filters( 'mb_gt_expected_gtag_ids', $known );
+}
+
+/**
+ * Conta GTM e gtag diretti in un HTML.
+ * I gtag.js di plugin noti (vedi mb_gt_expected_gtag_ids) non sono un doppio caricamento.
+ *
+ * @param string $html HTML della pagina.
+ * @return array ids, loaders, gtag, gtag_ids, gtag_unknown, gtag_known, dup.
  */
 function mb_gt_gtm_scan_html( $html ) {
 	preg_match_all( '#GTM-[A-Z0-9]{4,10}#', $html, $ids );
-	$ids     = array_values( array_unique( $ids[0] ) );
-	$loaders = preg_match_all( '#googletagmanager\.com/gtm\.js#', $html );
-	$gtag    = (bool) preg_match( '#googletagmanager\.com/gtag/js\?id=(G-|AW-|UA-)#', $html );
+	$ids      = array_values( array_unique( $ids[0] ) );
+	$loaders  = preg_match_all( '#googletagmanager\.com/gtm\.js#', $html );
+	$gtag_ids = mb_gt_gtag_ids( $html );
+	$expected = mb_gt_expected_gtag_ids();
+	$known    = array();
+	$unknown  = array();
+	foreach ( $gtag_ids as $gid ) {
+		if ( isset( $expected[ $gid ] ) ) {
+			$known[ $gid ] = $expected[ $gid ];
+		} else {
+			$unknown[] = $gid;
+		}
+	}
 	return array(
-		'ids'     => $ids,
-		'loaders' => (int) $loaders,
-		'gtag'    => $gtag,
-		'dup'     => $loaders > 1 || count( $ids ) > 1 || $gtag,
+		'ids'          => $ids,
+		'loaders'      => (int) $loaders,
+		'gtag'         => (bool) $gtag_ids,
+		'gtag_ids'     => $gtag_ids,
+		'gtag_unknown' => $unknown,
+		'gtag_known'   => $known,
+		'dup'          => $loaders > 1 || count( $ids ) > 1 || (bool) $unknown,
 	);
 }
 
@@ -254,10 +307,20 @@ function mb_gt_conflict_messages( $scan ) {
 		if ( $gtm_msgs ) {
 			$messages = array_merge( $messages, $gtm_msgs );
 		} else {
-			$messages[] = 'La homepage carica Google Tag Manager o gtag più di una volta ('
-				. ( $scan['ids'] ? implode( ', ', $scan['ids'] ) . ', ' : '' ) . 'loader gtm.js: ' . $scan['loaders']
-				. ( $scan['gtag'] ? ', gtag.js diretto presente' : '' )
-				. '). Cerca chi lo inserisce: tema, altri plugin o codice nell\'header.';
+			$loaders = isset( $scan['loaders'] ) ? (int) $scan['loaders'] : 0;
+			$ids     = isset( $scan['ids'] ) ? (array) $scan['ids'] : array();
+			// Cache della 1.4.7 senza l'elenco degli ID: vale come gtag sconosciuto.
+			$unknown = isset( $scan['gtag_unknown'] ) ? (array) $scan['gtag_unknown'] : ( empty( $scan['gtag'] ) ? array() : array( 'ID non letto' ) );
+			if ( $loaders > 1 || count( $ids ) > 1 ) {
+				$messages[] = 'La homepage carica Google Tag Manager più di una volta ('
+					. ( $ids ? implode( ', ', $ids ) . ', ' : '' ) . 'loader gtm.js: ' . $loaders
+					. '). Cerca chi lo inserisce: tema, altri plugin o codice nell\'header.';
+			}
+			if ( $unknown ) {
+				$messages[] = 'La homepage carica gtag.js fuori da GTM (' . implode( ', ', $unknown ) . '). '
+					. 'Se lo stesso ID è anche in GTM, visite o conversioni vengono contate due volte: cerca chi lo inserisce (tema, plugin o codice nell\'header). '
+					. 'Se è voluto, dichiaralo con il filtro mb_gt_expected_gtag_ids.';
+			}
 		}
 	}
 	return $messages;
@@ -395,8 +458,13 @@ add_action(
 				}
 			}
 		}
-		if ( preg_match( '#googletagmanager\.com/gtag/js\?id=(G-|AW-|UA-)#', $html ) ) {
-			$add( 'warn', 'Trovato un gtag.js diretto (GA4/Ads fuori da GTM): va spostato in GTM o lasciato al Consent Mode.' );
+		$expected = mb_gt_expected_gtag_ids();
+		foreach ( mb_gt_gtag_ids( $html ) as $gid ) {
+			if ( isset( $expected[ $gid ] ) ) {
+				$add( 'info', 'gtag.js ' . $gid . ' inserito da ' . $expected[ $gid ] . ' (previsto): in GTM non deve esserci la stessa conversione, altrimenti viene contata due volte.' );
+			} else {
+				$add( 'warn', 'gtag.js ' . $gid . ' inserito fuori da GTM: va spostato in GTM, oppure dichiarato con il filtro mb_gt_expected_gtag_ids se è voluto.' );
+			}
 		}
 
 		// Altri CMP attivi: cerca solo dentro i tag <script> (src o contenuto),
