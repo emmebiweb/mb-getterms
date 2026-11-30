@@ -435,6 +435,14 @@ function mb_gt_policy_markup( $policy, $lang = '' ) {
 	$policy = isset( $map[ $policy ] ) ? $map[ $policy ] : $policy;
 	$lang   = $lang ? mb_gt_norm_lang( $lang ) : mb_gt_resolve_lang();
 
+	// Policy eliminata su GetTerms: niente riquadro vuoto per i visitatori, un avviso per gli admin.
+	$available = function_exists( 'mb_gt_available_policies' ) ? mb_gt_available_policies() : array();
+	if ( $available && ! in_array( mb_gt_policy_key( $policy ), $available, true ) ) {
+		return current_user_can( 'manage_options' )
+			? '<p><em>mB GetTerms: la policy «' . esc_html( $policy ) . '» non esiste più su GetTerms. Togli lo shortcode o ricrea la policy.</em></p>'
+			: '';
+	}
+
 	mb_gt_enqueue_document_embed();
 
 	$html = '<div class="getterms-document-embed" data-getterms="' . esc_attr( $token ) . '" data-getterms-document="' . esc_attr( $policy ) . '" data-getterms-lang="' . esc_attr( $lang ) . '" data-getterms-mode="direct" data-getterms-env="https://gettermscdn.com"></div>';
@@ -484,6 +492,9 @@ function mb_gt_register_compat_shortcodes() {
 	if ( ! is_array( $policies ) || ! is_array( $languages ) ) {
 		return;
 	}
+	// Anche le policy standard non (più) presenti su GetTerms: se ne elimini una,
+	// lo shortcode rimasto in pagina non deve comparire come testo grezzo.
+	$policies = array_unique( array_merge( $policies, array( 'privacy', 'cookies', 'terms-of-service', 'return', 'acceptable-use' ) ) );
 	foreach ( $policies as $policy ) {
 		foreach ( array_keys( $languages ) as $lang_key ) {
 			$tag = 'getterms_' . $policy . '_' . $lang_key;

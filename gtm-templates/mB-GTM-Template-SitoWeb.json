@@ -5,7 +5,7 @@
     "accountId": "6005512286",
     "containerId": "267253421",
     "containerVersionId": "2",
-    "name": "mB Template - Sito web v1.0",
+    "name": "mB Template - Sito web v1.1",
     "container": {
       "accountId": "6005512286",
       "containerId": "267253421",
@@ -361,7 +361,8 @@
         ],
         "fingerprint": "1792073255440",
         "firingTriggerId": [
-          "57"
+          "57",
+          "58"
         ],
         "blockingTriggerId": [
           "46"
@@ -692,7 +693,8 @@
         ],
         "fingerprint": "1792073300313",
         "firingTriggerId": [
-          "57"
+          "57",
+          "58"
         ],
         "blockingTriggerId": [
           "47",
@@ -953,7 +955,8 @@
         ],
         "fingerprint": "1792073255441",
         "firingTriggerId": [
-          "57"
+          "57",
+          "58"
         ],
         "blockingTriggerId": [
           "52"
@@ -972,6 +975,38 @@
             ]
           }
         }
+      },
+      {
+        "accountId": "6005512286",
+        "containerId": "267253421",
+        "tagId": "76",
+        "name": "SISTEMA - Togli mb_form dall'URL",
+        "type": "html",
+        "notes": "Dopo l'invio dei tag del form toglie ?mb_form dalla barra degli indirizzi, così ricaricare la pagina non conta di nuovo il form.",
+        "parameter": [
+          {
+            "type": "template",
+            "key": "html",
+            "value": "<script>\nsetTimeout(function () {\n  try {\n    var u = new URL(window.location.href);\n    if (u.searchParams.has('mb_form')) {\n      u.searchParams.delete('mb_form');\n      window.history.replaceState(window.history.state, '', u.toString());\n    }\n  } catch (e) {}\n}, 2000);\n</script>"
+          },
+          {
+            "type": "boolean",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": [
+          "58"
+        ],
+        "tagFiringOption": "oncePerEvent",
+        "priority": {
+          "type": "integer",
+          "value": "-100"
+        },
+        "consentSettings": {
+          "consentStatus": "notNeeded"
+        },
+        "parentFolderId": "11"
       }
     ],
     "trigger": [
@@ -1410,7 +1445,7 @@
         "type": "elementVisibility",
         "fingerprint": "1792073178252",
         "parentFolderId": "11",
-        "notes": "Scatta quando compare un messaggio di conferma Gravity Forms (conferma di tipo Testo, invio AJAX). Le conferme con reindirizzamento a pagina NON sono tracciate.",
+        "notes": "Scatta quando compare un messaggio di conferma Gravity Forms (conferma di tipo Testo, invio AJAX). Per le conferme con reindirizzamento vedi 'Form - Pagina di ringraziamento'.",
         "parameter": [
           {
             "type": "template",
@@ -1443,6 +1478,32 @@
             "value": "true"
           }
         ]
+      },
+      {
+        "accountId": "6005512286",
+        "containerId": "267253421",
+        "triggerId": "58",
+        "name": "Form - Pagina di ringraziamento",
+        "type": "domReady",
+        "notes": "Scatta sulle pagine con ?mb_form=N: conferma Gravity Forms di tipo Reindirizzamento o Pagina con query string mb_form={form_id}.",
+        "filter": [
+          {
+            "type": "matchRegex",
+            "parameter": [
+              {
+                "type": "template",
+                "key": "arg0",
+                "value": "{{URL - mb_form}}"
+              },
+              {
+                "type": "template",
+                "key": "arg1",
+                "value": "^\\d+$"
+              }
+            ]
+          }
+        ],
+        "parentFolderId": "11"
       }
     ],
     "variable": [
@@ -1775,12 +1836,12 @@
         "variableId": "32",
         "name": "JS - Form ID inviato",
         "type": "jsm",
-        "notes": "Numero del form Gravity Forms ricavato dall'id del messaggio di conferma (#gform_confirmation_message_N).",
+        "notes": "Numero del form Gravity Forms: dal messaggio di conferma (#gform_confirmation_message_N) oppure, sulla pagina di ringraziamento, dal parametro ?mb_form=N.",
         "parameter": [
           {
             "type": "template",
             "key": "javascript",
-            "value": "function() {\n  var el = {{Click Element}};\n  var id = (el && el.id) || {{Click ID}} || '';\n  var m = String(id).match(/gform_confirmation_message_(\\d+)/);\n  return m ? m[1] : undefined;\n}"
+            "value": "function() {\n  // 1) Messaggio di conferma (conferma di tipo Testo): #gform_confirmation_message_N.\n  var el = {{Click Element}};\n  var id = (el && el.id) || {{Click ID}} || '';\n  var m = String(id).match(/gform_confirmation_message_(\\d+)/);\n  if (m) { return m[1]; }\n  // 2) Pagina di ringraziamento: redirect di Gravity Forms con ?mb_form={form_id}.\n  if ({{Event}} === 'gtm.dom') {\n    var q = String({{URL - mb_form}} || '');\n    if (/^\\d+$/.test(q)) { return q; }\n  }\n  return undefined;\n}"
           }
         ],
         "fingerprint": "1792073142609",
@@ -1869,6 +1930,27 @@
           }
         ],
         "fingerprint": "1792073300313",
+        "parentFolderId": "11"
+      },
+      {
+        "accountId": "6005512286",
+        "containerId": "267253421",
+        "variableId": "84",
+        "name": "URL - mb_form",
+        "type": "u",
+        "notes": "Parametro ?mb_form= della pagina di ringraziamento (redirect di Gravity Forms con query string mb_form={form_id}).",
+        "parameter": [
+          {
+            "type": "template",
+            "key": "component",
+            "value": "QUERY"
+          },
+          {
+            "type": "template",
+            "key": "queryKey",
+            "value": "mb_form"
+          }
+        ],
         "parentFolderId": "11"
       }
     ],
@@ -1971,6 +2053,12 @@
         "containerId": "267253421",
         "type": "clickUrl",
         "name": "Click URL"
+      },
+      {
+        "accountId": "6005512286",
+        "containerId": "267253421",
+        "type": "EVENT",
+        "name": "Event"
       }
     ],
     "fingerprint": "1792073306608",

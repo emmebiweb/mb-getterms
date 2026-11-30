@@ -173,61 +173,6 @@ function mb_gt_sanitize_settings( $input ) {
 }
 
 /**
- * Normalizza la risposta dell'API GetTerms (a volte è JSON codificato più volte).
- *
- * @param mixed $data Risposta.
- * @return array|null
- */
-function mb_gt_decode_api_response( $data ) {
-	for ( $i = 0; $i < 3 && is_string( $data ); $i++ ) {
-		$decoded = json_decode( $data, true );
-		if ( null === $decoded ) {
-			return null;
-		}
-		$data = $decoded;
-	}
-	return ( is_array( $data ) && ! empty( $data['token'] ) && ! empty( $data['widget_slug'] ) ) ? $data : null;
-}
-
-/**
- * Salva i dati restituiti dall'API GetTerms.
- *
- * @param array $data Dati API decodificati.
- * @return array Impostazioni aggiornate.
- */
-function mb_gt_store_api_data( array $data ) {
-	$languages = array();
-	if ( ! empty( $data['available_languages'] ) && is_array( $data['available_languages'] ) ) {
-		foreach ( $data['available_languages'] as $code => $name ) {
-			$languages[ sanitize_key( $code ) ] = sanitize_text_field( is_string( $name ) ? $name : $code );
-		}
-	}
-	$policies = array();
-	if ( ! empty( $data['available_policies'] ) && is_array( $data['available_policies'] ) ) {
-		foreach ( $data['available_policies'] as $p ) {
-			$policies[] = sanitize_key( $p );
-		}
-	}
-	$current = mb_gt_get();
-	$default = mb_gt_norm_lang( isset( $data['default_language'] ) ? sanitize_text_field( $data['default_language'] ) : '' );
-
-	$values = array(
-		'source'           => 'token',
-		'token'            => preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $data['token'] ),
-		'widget_slug'      => sanitize_text_field( $data['widget_slug'] ),
-		'languages'        => $languages,
-		'policies'         => array_values( array_unique( $policies ) ),
-		'default_language' => $default,
-		'last_sync'        => time(),
-	);
-	if ( empty( $current['lang'] ) ) {
-		$values['lang'] = $default;
-	}
-	mb_gt_update( $values );
-	return mb_gt_get();
-}
-
-/**
  * Template GTM inclusi nel plugin (cartella gtm-templates).
  *
  * @return array slug => [ file, label ]
@@ -322,29 +267,9 @@ add_action(
 		if ( ! $token ) {
 			wp_send_json_error( 'Token mancante.' );
 		}
-		$host     = wp_parse_url( home_url(), PHP_URL_HOST );
-		$origin   = 'https://' . $host;
-		$response = wp_remote_get(
-			'https://app.getterms.io/api/wp-plugin/v1/' . rawurlencode( $token ) . '?dm=' . rawurlencode( base64_encode( $origin ) ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
-			array(
-				'timeout' => 15,
-				'headers' => array(
-					'X-Site-Domain' => $host,
-					'Origin'        => $origin,
-					'Referer'       => admin_url(),
-				),
-			)
-		);
-		if ( is_wp_error( $response ) ) {
-			wp_send_json_error( 'Errore di rete: ' . $response->get_error_message() );
-		}
-		$code = (int) wp_remote_retrieve_response_code( $response );
-		$body = wp_remote_retrieve_body( $response );
-		$data = mb_gt_decode_api_response( $body );
-		if ( 200 !== $code || ! $data ) {
-			$msg  = json_decode( $body, true );
-			$text = ( is_array( $msg ) && ! empty( $msg['message'] ) ) ? $msg['message'] : 'risposta non valida (HTTP ' . $code . ')';
-			wp_send_json_error( 'GetTerms: ' . sanitize_text_field( $text ) );
+		$data = mb_gt_fetch_api_data( $token );
+		if ( is_wp_error( $data ) ) {
+			wp_send_json_error( $data->get_error_message() );
 		}
 		mb_gt_store_api_data( $data );
 		wp_send_json_success( 'Collegato a GetTerms (lato server).' );

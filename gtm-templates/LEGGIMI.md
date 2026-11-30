@@ -32,7 +32,8 @@ Un trattino `-` spegne i tag che usano quella costante.
 ## Cosa traccia
 - **Form Gravity Forms**:
   - un solo trigger sul messaggio di conferma `#gform_confirmation_message_N`;
-  - funziona con conferma di tipo **Testo** e invio AJAX, non con il reindirizzamento a una pagina;
+  - conferma di tipo **Testo** (invio AJAX): tracciata dal messaggio di conferma;
+  - conferma con **pagina di ringraziamento** (tipo *Pagina* o *Reindirizzamento*): nella conferma del form, in *Query string*, scrivi `mb_form={form_id}`. Il trigger «Form - Pagina di ringraziamento» legge il numero del form da `?mb_form=` e fa partire gli stessi tag (GA4, Ads, Meta) della conferma a messaggio; poi il parametro viene tolto dall'indirizzo, così ricaricare la pagina non conta di nuovo il form. Visite dirette alla pagina di ringraziamento (menu, Google) non contano. Non vale per i redirect verso siti esterni (es. sistemi di prenotazione): lì serve un trigger dedicato;
   - i form non mappati inviano a GA4 l'evento `form_inviato` con il parametro `form_id`, senza conversione Ads.
 - **Click**:
   - `click_telefono` (tel:);
@@ -60,7 +61,7 @@ Un trattino `-` spegne i tag che usano quella costante.
 Usa l'Anteprima (Tag Assistant):
 1. **Senza scelta nel banner**: i tag Google partono con lo stato *denied* e i tag Meta risultano bloccati dal consenso.
 2. **Dopo "Accetta"**: tutto è *granted*.
-3. Invia ogni form mappato e verifica l'evento GA4 e la conversione Ads.
+3. Invia ogni form mappato e verifica l'evento GA4 e la conversione Ads (per i form con pagina di ringraziamento controlla che l'URL arrivi con `?mb_form=N`).
 4. **Solo e-commerce**: aggiungi un prodotto al carrello e completa un ordine di test.
 
 ---
@@ -110,7 +111,7 @@ Entrambe includono:
 - **Niente Meta o Google Ads**: toglili da Cookie Management e dai servizi di terze parti della Privacy.
 - **Niente newsletter**: togli il servizio newsletter, la finalità "Email newsletters" e la voce GDPR "raccogliamo email per marketing".
 - **Politica di reso**: GetTerms genera la frase "attendere *almeno* N giorni affinché il reso sia processato". Il Codice del Consumo invece prevede il rimborso **entro 14 giorni** dal recesso: correggi la frase in *Custom Content*.
-- **Acceptable Use**: serve solo se gli utenti hanno un account, pubblicano contenuti o caricano file (area clienti, forum, piattaforma). Per un sito vetrina eliminala (*Delete Policy*) e poi premi **Collega / Sincronizza** nel plugin mB. Le regole d'uso essenziali sono già nei Termini.
+- **Acceptable Use**: serve solo se gli utenti hanno un account, pubblicano contenuti o caricano file (area clienti, forum, piattaforma). Per un sito vetrina eliminala (*Delete Policy*) e poi premi **Collega / Sincronizza** nel plugin mB (dalla 1.4.9 la sincronizzazione avviene comunque da sola una volta al giorno). Le regole d'uso essenziali sono già nei Termini.
 - **Condizioni generali di vendita del cliente** (PDF o pagina propria): nei Termini aggiungi, con *Custom Content* → *Add new section* dopo "Accettazione dei presenti Termini", in ogni lingua, una sezione «Vendita dei prodotti e foro competente»: il sito è informativo/di catalogo, la vendita è regolata solo dalle Condizioni generali di vendita (link) che prevalgono sui Termini, e il foro competente è quello indicato nelle CGV (es. Padova), salvo fori inderogabili.
 - **Elenco cookie sotto la Cookie Policy**: dal plugin mB 1.4.5 compare da solo sotto lo shortcode della Cookie Policy (tabella per categoria + pulsante «Gestisci le preferenze sui cookie»). Si spegne in scheda Policy; per metterlo altrove `[mb_getterms_cookie_list]`.
 - **Termini di servizio**: pubblicali nella pagina o scheda "Note legali", sotto i dati aziendali, con lo shortcode `[mb_getterms_policy type="terms"]`. Contengono anche la clausola sull'intelligenza artificiale.
