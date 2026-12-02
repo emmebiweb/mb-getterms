@@ -327,10 +327,11 @@ function mb_gt_print_reopen_button() {
 	);
 	// phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript
 	echo '<script id="mb-gt-widget">(function(c){var ID="mb-gt-reopen-style";'
-		. 'var RE={cookie:/gettermscdn\\.com\\/view\\/[^\\/]+\\/cookies?\\//i,privacy:/gettermscdn\\.com\\/view\\/[^\\/]+\\/privacy\\//i};'
+		// Link da sostituire: le policy ospitate da GetTerms e i segnaposto delle proprietà demo (dominio «xxx-…», es. xxx-dominio.it).
+		. 'var RE={cookie:/gettermscdn\\.com\\/view\\/[^\\/]+\\/cookies?\\/|\\/\\/xxx-[^\\/]*\\/(?!.*privacy)/i,privacy:/gettermscdn\\.com\\/view\\/[^\\/]+\\/privacy\\/|\\/\\/xxx-[^\\/]*\\/.*privacy/i};'
 		. 'function fix(sr){if(c.css&&!sr.getElementById(ID)){var st=document.createElement("style");st.id=ID;st.textContent=c.css;sr.appendChild(st);}'
-		. 'var as=sr.querySelectorAll("a[href*=\"gettermscdn.com/view/\"]");for(var i=0;i<as.length;i++){var a=as[i],h=a.getAttribute("href");'
-		. 'for(var t in c.links){if(RE[t]&&RE[t].test(h)){a.setAttribute("href",c.links[t]);a.removeAttribute("target");a.removeAttribute("rel");}}}}'
+		. 'var as=sr.querySelectorAll("a[href]");for(var i=0;i<as.length;i++){var a=as[i],h=a.getAttribute("href");'
+		. 'for(var t in c.links){if(RE[t]&&RE[t].test(h)){a.setAttribute("href",c.links[t]);a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}}}}'
 		. 'function apply(host){var sr=host&&host.shadowRoot;if(!sr)return false;fix(sr);'
 		. 'if(!host.__mbGtObs){host.__mbGtObs=new MutationObserver(function(){fix(sr);});host.__mbGtObs.observe(sr,{childList:true,subtree:true});}return true;}'
 		// Il widget può ricreare il suo contenitore (es. temi che ritardano il JS e rilanciano gli eventi di caricamento):
