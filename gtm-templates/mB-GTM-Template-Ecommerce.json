@@ -2649,12 +2649,6 @@
         "containerId": "267253421",
         "type": "clickUrl",
         "name": "Click URL"
-      },
-      {
-        "accountId": "6005512286",
-        "containerId": "267253421",
-        "type": "EVENT",
-        "name": "Event"
       }
     ],
     "fingerprint": "1792073306608",
