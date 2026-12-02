@@ -85,9 +85,17 @@ function mb_gt_resolve_lang() {
 			}
 		}
 		// Varianti regionali: prima quelle generiche ("de-de", "en-us", "en-gb"),
-		// poi la prima disponibile. Evita per es. en_GB -> en-au (policy australiane).
+		// poi la prima disponibile. GetTerms chiama "en_au" la lingua "English (UK)":
+		// per en_GB si cerca la variante il cui nome dice UK.
 		$prefer = array( $parts[0] . '-' . $parts[0] );
 		if ( 'en' === $parts[0] ) {
+			if ( 'en-gb' === $locale ) {
+				foreach ( $available as $code => $name ) {
+					if ( 0 === strpos( $code, 'en-' ) && preg_match( '/\\bUK\\b|United Kingdom|British/i', (string) $name ) ) {
+						return $code;
+					}
+				}
+			}
 			$prefer = array( 'en-gb' === $locale ? 'en-gb' : 'en-us', 'en-us', 'en-gb' );
 		}
 		foreach ( $prefer as $code ) {
