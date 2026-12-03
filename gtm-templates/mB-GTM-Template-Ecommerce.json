@@ -13,7 +13,7 @@
       "publicId": "GTM-NFWWW7R3",
       "notes": "Container di prova per i template GTM mB (sito web / e-commerce). Non installato su nessun sito.",
       "usageContext": [
-        "web"
+        "WEB"
       ],
       "fingerprint": "1792072385094",
       "features": {
@@ -46,42 +46,42 @@
         "notes": "Stato di consenso predefinito (tutto negato tranne security). Il banner lo installa il plugin WordPress mB GetTerms Consent: NON inserire qui il GetTerms ID.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "global_ad_personalization",
             "value": "denied"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "control_consent_banner_gtm",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "global_personalization_storage",
             "value": "denied"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "global_ad_user_data",
             "value": "denied"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "global_functionality_storage",
             "value": "denied"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "global_security_storage",
             "value": "granted"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "global_ad_storage",
             "value": "denied"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "global_analytics_storage",
             "value": "denied"
           }
@@ -91,9 +91,9 @@
           "2147479572"
         ],
         "parentFolderId": "6",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notSet"
+          "consentStatus": "NOT_SET"
         }
       },
       {
@@ -104,24 +104,24 @@
         "type": "googtag",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "tagId",
             "value": "{{CFG - GA4 ID}}"
           },
           {
-            "type": "list",
+            "type": "LIST",
             "key": "configSettingsTable",
             "list": [
               {
-                "type": "map",
+                "type": "MAP",
                 "map": [
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameter",
                     "value": "send_page_view"
                   },
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "true"
                   }
@@ -138,9 +138,9 @@
           "46"
         ],
         "parentFolderId": "7",
-        "tagFiringOption": "oncePerLoad",
+        "tagFiringOption": "ONCE_PER_LOAD",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -151,24 +151,24 @@
         "type": "gaawe",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "sendEcommerceData",
             "value": "false"
           },
           {
-            "type": "list",
+            "type": "LIST",
             "key": "eventSettingsTable",
             "list": [
               {
-                "type": "map",
+                "type": "MAP",
                 "map": [
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameter",
                     "value": "link_url"
                   },
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "{{Click URL}}"
                   }
@@ -177,12 +177,12 @@
             ]
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "click_telefono"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "measurementIdOverride",
             "value": "{{CFG - GA4 ID}}"
           }
@@ -195,9 +195,9 @@
           "46"
         ],
         "parentFolderId": "7",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -208,24 +208,24 @@
         "type": "gaawe",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "sendEcommerceData",
             "value": "false"
           },
           {
-            "type": "list",
+            "type": "LIST",
             "key": "eventSettingsTable",
             "list": [
               {
-                "type": "map",
+                "type": "MAP",
                 "map": [
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameter",
                     "value": "link_url"
                   },
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "{{Click URL}}"
                   }
@@ -234,12 +234,12 @@
             ]
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "click_email"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "measurementIdOverride",
             "value": "{{CFG - GA4 ID}}"
           }
@@ -252,9 +252,9 @@
           "46"
         ],
         "parentFolderId": "7",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -265,24 +265,24 @@
         "type": "gaawe",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "sendEcommerceData",
             "value": "false"
           },
           {
-            "type": "list",
+            "type": "LIST",
             "key": "eventSettingsTable",
             "list": [
               {
-                "type": "map",
+                "type": "MAP",
                 "map": [
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameter",
                     "value": "link_url"
                   },
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "{{Click URL}}"
                   }
@@ -291,12 +291,12 @@
             ]
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "click_whatsapp"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "measurementIdOverride",
             "value": "{{CFG - GA4 ID}}"
           }
@@ -309,9 +309,9 @@
           "46"
         ],
         "parentFolderId": "7",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -323,24 +323,24 @@
         "notes": "Nome evento da CFG - Form N evento; i form non mappati inviano form_inviato con il parametro form_id.",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "sendEcommerceData",
             "value": "false"
           },
           {
-            "type": "list",
+            "type": "LIST",
             "key": "eventSettingsTable",
             "list": [
               {
-                "type": "map",
+                "type": "MAP",
                 "map": [
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameter",
                     "value": "form_id"
                   },
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "parameterValue",
                     "value": "{{JS - Form ID inviato}}"
                   }
@@ -349,12 +349,12 @@
             ]
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "{{JS - Form evento}}"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "measurementIdOverride",
             "value": "{{CFG - GA4 ID}}"
           }
@@ -368,9 +368,9 @@
           "46"
         ],
         "parentFolderId": "7",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -382,7 +382,7 @@
         "notes": "Tag Google Ads (remarketing incluso).",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "tagId",
             "value": "{{JS - Ads tag ID}}"
           }
@@ -395,9 +395,9 @@
           "47"
         ],
         "parentFolderId": "8",
-        "tagFiringOption": "oncePerLoad",
+        "tagFiringOption": "ONCE_PER_LOAD",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -408,17 +408,17 @@
         "type": "gclidw",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableCrossDomain",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableUrlPassthrough",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableCookieOverrides",
             "value": "false"
           }
@@ -431,9 +431,9 @@
           "47"
         ],
         "parentFolderId": "8",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -444,47 +444,47 @@
         "type": "awct",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableNewCustomerReporting",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableConversionLinker",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableEnhancedConversion",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableProductReporting",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionCookiePrefix",
             "value": "_gcl"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionId",
             "value": "{{JS - Ads conversion ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableShippingData",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionLabel",
             "value": "{{CFG - Ads label Telefono}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "rdp",
             "value": "false"
           }
@@ -498,9 +498,9 @@
           "48"
         ],
         "parentFolderId": "8",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -511,47 +511,47 @@
         "type": "awct",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableNewCustomerReporting",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableConversionLinker",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableEnhancedConversion",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableProductReporting",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionCookiePrefix",
             "value": "_gcl"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionId",
             "value": "{{JS - Ads conversion ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableShippingData",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionLabel",
             "value": "{{CFG - Ads label Email}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "rdp",
             "value": "false"
           }
@@ -565,9 +565,9 @@
           "49"
         ],
         "parentFolderId": "8",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -578,47 +578,47 @@
         "type": "awct",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableNewCustomerReporting",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableConversionLinker",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableEnhancedConversion",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableProductReporting",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionCookiePrefix",
             "value": "_gcl"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionId",
             "value": "{{JS - Ads conversion ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableShippingData",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionLabel",
             "value": "{{CFG - Ads label WhatsApp}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "rdp",
             "value": "false"
           }
@@ -632,9 +632,9 @@
           "50"
         ],
         "parentFolderId": "8",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -646,47 +646,47 @@
         "notes": "Etichetta da JS - Form Ads label (propria dello slot, predefinita, oppure nessuna).",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableNewCustomerReporting",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableConversionLinker",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableEnhancedConversion",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableProductReporting",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionCookiePrefix",
             "value": "_gcl"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionId",
             "value": "{{JS - Ads conversion ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableShippingData",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionLabel",
             "value": "{{JS - Form Ads label}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "rdp",
             "value": "false"
           }
@@ -701,9 +701,9 @@
           "51"
         ],
         "parentFolderId": "8",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -714,47 +714,47 @@
         "type": "cvt_5RM3Q",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "pixelId",
             "value": "{{CFG - Meta Pixel ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disablePushState",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "standardEventName",
             "value": "PageView"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disableAutoConfig",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enhancedEcommerce",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "dpoLDU",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "standard"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "consent",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "advancedMatching",
             "value": "false"
           }
@@ -767,14 +767,14 @@
           "52"
         ],
         "parentFolderId": "9",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "needed",
+          "consentStatus": "NEEDED",
           "consentType": {
-            "type": "list",
+            "type": "LIST",
             "list": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "value": "ad_storage"
               }
             ]
@@ -789,29 +789,29 @@
         "type": "cvt_5RM3Q",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "pixelId",
             "value": "{{CFG - Meta Pixel ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disablePushState",
             "value": "false"
           },
           {
-            "type": "list",
+            "type": "LIST",
             "key": "objectPropertyList",
             "list": [
               {
-                "type": "map",
+                "type": "MAP",
                 "map": [
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "name",
                     "value": "content_name"
                   },
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "value",
                     "value": "{{Click URL}}"
                   }
@@ -820,37 +820,37 @@
             ]
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "standardEventName",
             "value": "Contact"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disableAutoConfig",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enhancedEcommerce",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "dpoLDU",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "standard"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "consent",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "advancedMatching",
             "value": "false"
           }
@@ -865,14 +865,14 @@
           "52"
         ],
         "parentFolderId": "9",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "needed",
+          "consentStatus": "NEEDED",
           "consentType": {
-            "type": "list",
+            "type": "LIST",
             "list": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "value": "ad_storage"
               }
             ]
@@ -887,29 +887,29 @@
         "type": "cvt_5RM3Q",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "pixelId",
             "value": "{{CFG - Meta Pixel ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disablePushState",
             "value": "false"
           },
           {
-            "type": "list",
+            "type": "LIST",
             "key": "objectPropertyList",
             "list": [
               {
-                "type": "map",
+                "type": "MAP",
                 "map": [
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "name",
                     "value": "content_name"
                   },
                   {
-                    "type": "template",
+                    "type": "TEMPLATE",
                     "key": "value",
                     "value": "{{JS - Form evento}}"
                   }
@@ -918,37 +918,37 @@
             ]
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "standardEventName",
             "value": "Lead"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disableAutoConfig",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enhancedEcommerce",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "dpoLDU",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "standard"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "consent",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "advancedMatching",
             "value": "false"
           }
@@ -962,14 +962,14 @@
           "52"
         ],
         "parentFolderId": "9",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "needed",
+          "consentStatus": "NEEDED",
           "consentType": {
-            "type": "list",
+            "type": "LIST",
             "list": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "value": "ad_storage"
               }
             ]
@@ -985,22 +985,22 @@
         "notes": "Invia a GA4 gli eventi e-commerce standard pushati nel dataLayer (GTM4WP).",
         "parameter": [
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "sendEcommerceData",
             "value": "true"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "getEcommerceDataFrom",
             "value": "dataLayer"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "{{Event}}"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "measurementIdOverride",
             "value": "{{CFG - GA4 ID}}"
           }
@@ -1013,9 +1013,9 @@
           "46"
         ],
         "parentFolderId": "10",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -1027,67 +1027,67 @@
         "notes": "Valore, valuta e ID ordine dal dataLayer; conversioni avanzate con email/telefono hashati da GTM4WP.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "orderId",
             "value": "{{DLV - ecommerce.transaction_id}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableProductReporting",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "cssProvidedEnhancedConversionValue",
             "value": "{{UPD - Dati utente acquisto}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableShippingData",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableNewCustomerReporting",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableConversionLinker",
             "value": "true"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionValue",
             "value": "{{DLV - ecommerce.value}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enableEnhancedConversion",
             "value": "true"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionCookiePrefix",
             "value": "_gcl"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionId",
             "value": "{{JS - Ads conversion ID}}"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "currencyCode",
             "value": "{{DLV - ecommerce.currency}}"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "conversionLabel",
             "value": "{{CFG - Ads label Acquisto}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "rdp",
             "value": "false"
           }
@@ -1101,9 +1101,9 @@
           "53"
         ],
         "parentFolderId": "10",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         }
       },
       {
@@ -1115,57 +1115,57 @@
         "notes": "view_item→ViewContent, add_to_cart→AddToCart, begin_checkout→InitiateCheckout, add_payment_info→AddPaymentInfo, purchase→Purchase.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "pixelId",
             "value": "{{CFG - Meta Pixel ID}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disablePushState",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "variableEventName",
             "value": "{{JS - Meta evento ecommerce}}"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventId",
             "value": "{{DLV - ecommerce.transaction_id}}"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "disableAutoConfig",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "enhancedEcommerce",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "dpoLDU",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "eventName",
             "value": "variable"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "objectPropertiesFromVariable",
             "value": "{{JS - Meta proprietà ecommerce}}"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "consent",
             "value": "true"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "advancedMatching",
             "value": "false"
           }
@@ -1178,14 +1178,14 @@
           "52"
         ],
         "parentFolderId": "10",
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
-          "consentStatus": "needed",
+          "consentStatus": "NEEDED",
           "consentType": {
-            "type": "list",
+            "type": "LIST",
             "list": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "value": "ad_storage"
               }
             ]
@@ -1201,12 +1201,12 @@
         "notes": "Dopo l'invio dei tag del form toglie ?mb_form dalla barra degli indirizzi, così ricaricare la pagina non conta di nuovo il form.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "html",
             "value": "<script>\nsetTimeout(function () {\n  try {\n    var u = new URL(window.location.href);\n    if (u.searchParams.has('mb_form')) {\n      u.searchParams.delete('mb_form');\n      window.history.replaceState(window.history.state, '', u.toString());\n    }\n  } catch (e) {}\n}, 2000);\n</script>"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "supportDocumentWrite",
             "value": "false"
           }
@@ -1214,13 +1214,13 @@
         "firingTriggerId": [
           "61"
         ],
-        "tagFiringOption": "oncePerEvent",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "priority": {
-          "type": "integer",
+          "type": "INTEGER",
           "value": "-100"
         },
         "consentSettings": {
-          "consentStatus": "notNeeded"
+          "consentStatus": "NOT_NEEDED"
         },
         "parentFolderId": "11"
       }
@@ -1231,18 +1231,18 @@
         "containerId": "267253421",
         "triggerId": "46",
         "name": "BLOCCO - GA4 ID vuoto",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1251,15 +1251,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{CFG - GA4 ID}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1274,18 +1274,18 @@
         "containerId": "267253421",
         "triggerId": "47",
         "name": "BLOCCO - Ads ID vuoto",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1294,15 +1294,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{CFG - Ads ID}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1317,18 +1317,18 @@
         "containerId": "267253421",
         "triggerId": "48",
         "name": "BLOCCO - Ads label Telefono vuota",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1337,15 +1337,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{CFG - Ads label Telefono}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1360,18 +1360,18 @@
         "containerId": "267253421",
         "triggerId": "49",
         "name": "BLOCCO - Ads label Email vuota",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1380,15 +1380,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{CFG - Ads label Email}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1403,18 +1403,18 @@
         "containerId": "267253421",
         "triggerId": "50",
         "name": "BLOCCO - Ads label WhatsApp vuota",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1423,15 +1423,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{CFG - Ads label WhatsApp}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1446,18 +1446,18 @@
         "containerId": "267253421",
         "triggerId": "51",
         "name": "BLOCCO - Ads label Form vuota",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1466,15 +1466,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{JS - Form Ads label}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1489,18 +1489,18 @@
         "containerId": "267253421",
         "triggerId": "52",
         "name": "BLOCCO - Meta Pixel ID vuoto",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1509,15 +1509,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{CFG - Meta Pixel ID}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1532,18 +1532,18 @@
         "containerId": "267253421",
         "triggerId": "53",
         "name": "BLOCCO - Ads label Acquisto vuota",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": ".*"
               }
@@ -1552,15 +1552,15 @@
         ],
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{CFG - Ads label Acquisto}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\s*-?\\s*$"
               }
@@ -1575,18 +1575,18 @@
         "containerId": "267253421",
         "triggerId": "54",
         "name": "Click - Telefono",
-        "type": "linkClick",
+        "type": "LINK_CLICK",
         "filter": [
           {
-            "type": "startsWith",
+            "type": "STARTS_WITH",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{Click URL}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "tel:"
               }
@@ -1594,18 +1594,18 @@
           }
         ],
         "waitForTags": {
-          "type": "boolean",
+          "type": "BOOLEAN",
           "value": "false"
         },
         "checkValidation": {
-          "type": "boolean",
+          "type": "BOOLEAN",
           "value": "false"
         },
         "waitForTagsTimeout": {
-          "type": "template"
+          "type": "TEMPLATE"
         },
         "uniqueTriggerId": {
-          "type": "template"
+          "type": "TEMPLATE"
         },
         "fingerprint": "1792073178251",
         "parentFolderId": "11"
@@ -1615,18 +1615,18 @@
         "containerId": "267253421",
         "triggerId": "55",
         "name": "Click - Email",
-        "type": "linkClick",
+        "type": "LINK_CLICK",
         "filter": [
           {
-            "type": "startsWith",
+            "type": "STARTS_WITH",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{Click URL}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "mailto:"
               }
@@ -1634,18 +1634,18 @@
           }
         ],
         "waitForTags": {
-          "type": "boolean",
+          "type": "BOOLEAN",
           "value": "false"
         },
         "checkValidation": {
-          "type": "boolean",
+          "type": "BOOLEAN",
           "value": "false"
         },
         "waitForTagsTimeout": {
-          "type": "template"
+          "type": "TEMPLATE"
         },
         "uniqueTriggerId": {
-          "type": "template"
+          "type": "TEMPLATE"
         },
         "fingerprint": "1792073178251",
         "parentFolderId": "11"
@@ -1655,23 +1655,23 @@
         "containerId": "267253421",
         "triggerId": "56",
         "name": "Click - WhatsApp",
-        "type": "linkClick",
+        "type": "LINK_CLICK",
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{Click URL}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "(wa\\.me/|whatsapp\\.com/|^whatsapp:)"
               },
               {
-                "type": "boolean",
+                "type": "BOOLEAN",
                 "key": "ignore_case",
                 "value": "true"
               }
@@ -1679,18 +1679,18 @@
           }
         ],
         "waitForTags": {
-          "type": "boolean",
+          "type": "BOOLEAN",
           "value": "false"
         },
         "checkValidation": {
-          "type": "boolean",
+          "type": "BOOLEAN",
           "value": "false"
         },
         "waitForTagsTimeout": {
-          "type": "template"
+          "type": "TEMPLATE"
         },
         "uniqueTriggerId": {
-          "type": "template"
+          "type": "TEMPLATE"
         },
         "fingerprint": "1792073178251",
         "parentFolderId": "11",
@@ -1701,38 +1701,38 @@
         "containerId": "267253421",
         "triggerId": "57",
         "name": "Form - Gravity Forms inviato",
-        "type": "elementVisibility",
+        "type": "ELEMENT_VISIBILITY",
         "fingerprint": "1792073178252",
         "parentFolderId": "11",
         "notes": "Scatta quando compare un messaggio di conferma Gravity Forms (conferma di tipo Testo, invio AJAX). Per le conferme con reindirizzamento vedi 'Form - Pagina di ringraziamento'.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "selectorType",
             "value": "CSS"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "elementSelector",
             "value": "[id^=\"gform_confirmation_message_\"]"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "firingFrequency",
             "value": "ONCE_PER_ELEMENT"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "onScreenRatio",
             "value": "1"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "useOnScreenDuration",
             "value": "false"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "useDomChangeListener",
             "value": "true"
           }
@@ -1743,18 +1743,18 @@
         "containerId": "267253421",
         "triggerId": "58",
         "name": "Ecommerce - Eventi GA4",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^(view_item|view_item_list|select_item|add_to_cart|remove_from_cart|view_cart|begin_checkout|add_shipping_info|add_payment_info|purchase|refund)$"
               }
@@ -1769,18 +1769,18 @@
         "containerId": "267253421",
         "triggerId": "59",
         "name": "Ecommerce - Eventi Meta",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^(view_item|add_to_cart|begin_checkout|add_payment_info|purchase)$"
               }
@@ -1795,18 +1795,18 @@
         "containerId": "267253421",
         "triggerId": "60",
         "name": "Ecommerce - purchase",
-        "type": "customEvent",
+        "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "equals",
+            "type": "EQUALS",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{_event}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "purchase"
               }
@@ -1821,19 +1821,19 @@
         "containerId": "267253421",
         "triggerId": "61",
         "name": "Form - Pagina di ringraziamento",
-        "type": "domReady",
+        "type": "DOM_READY",
         "notes": "Scatta sulle pagine con ?mb_form=N: conferma Gravity Forms di tipo Reindirizzamento o Pagina con query string mb_form={form_id}.",
         "filter": [
           {
-            "type": "matchRegex",
+            "type": "MATCH_REGEX",
             "parameter": [
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg0",
                 "value": "{{URL - mb_form}}"
               },
               {
-                "type": "template",
+                "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "^\\d+$"
               }
@@ -1853,7 +1853,7 @@
         "notes": "ID di misurazione GA4, es. G-ABC123XYZ. '-' = GA4 spento.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -1870,7 +1870,7 @@
         "notes": "Solo il numero dell'ID conversione Google Ads, SENZA 'AW-' (es. 16481231912). '-' = Google Ads spento.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -1887,7 +1887,7 @@
         "notes": "Etichetta conversione Ads per click su tel:. '-' = nessuna conversione. Consigliata come PRINCIPALE.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -1904,7 +1904,7 @@
         "notes": "Etichetta conversione Ads per click su mailto:. '-' = nessuna conversione. Consigliata come SECONDARIA.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -1921,7 +1921,7 @@
         "notes": "Etichetta conversione Ads per click su WhatsApp. '-' = nessuna conversione. Consigliata come SECONDARIA.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -1938,7 +1938,7 @@
         "notes": "Etichetta Ads usata dai form mappati (slot 1-4) che hanno 'predefinita' come etichetta. '-' = nessuna. Consigliata come PRINCIPALE.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -1955,7 +1955,7 @@
         "notes": "ID del form Gravity Forms (numero). '-' = slot non usato.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -1972,7 +1972,7 @@
         "notes": "Nome evento GA4 in snake_case, es. form_contatti.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "form_contatti"
           }
@@ -1989,7 +1989,7 @@
         "notes": "'predefinita' = usa CFG - Ads label Form (predefinita). Etichetta propria = quella. '-' = nessuna conversione Ads per questo form.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "predefinita"
           }
@@ -2006,7 +2006,7 @@
         "notes": "ID del form Gravity Forms (numero). '-' = slot non usato.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -2023,7 +2023,7 @@
         "notes": "Nome evento GA4 in snake_case, es. form_preventivo.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "form_preventivo"
           }
@@ -2040,7 +2040,7 @@
         "notes": "'predefinita' = usa CFG - Ads label Form (predefinita). Etichetta propria = quella. '-' = nessuna conversione Ads per questo form.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "predefinita"
           }
@@ -2057,7 +2057,7 @@
         "notes": "ID del form Gravity Forms (numero). '-' = slot non usato.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -2074,7 +2074,7 @@
         "notes": "Nome evento GA4 in snake_case.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "form_3"
           }
@@ -2091,7 +2091,7 @@
         "notes": "'predefinita' = usa CFG - Ads label Form (predefinita). Etichetta propria = quella. '-' = nessuna conversione Ads per questo form.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "predefinita"
           }
@@ -2108,7 +2108,7 @@
         "notes": "ID del form Gravity Forms (numero). '-' = slot non usato.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -2125,7 +2125,7 @@
         "notes": "Nome evento GA4 in snake_case.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "form_4"
           }
@@ -2142,7 +2142,7 @@
         "notes": "'predefinita' = usa CFG - Ads label Form (predefinita). Etichetta propria = quella. '-' = nessuna conversione Ads per questo form.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "predefinita"
           }
@@ -2159,7 +2159,7 @@
         "notes": "ID Pixel Meta (solo numeri). '-' = Meta spento.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -2176,7 +2176,7 @@
         "notes": "[E-commerce] Etichetta conversione Ads Acquisto. '-' = nessuna conversione acquisto.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "value",
             "value": "-"
           }
@@ -2193,7 +2193,7 @@
         "notes": "Numero del form Gravity Forms: dal messaggio di conferma (#gform_confirmation_message_N) oppure, sulla pagina di ringraziamento, dal parametro ?mb_form=N.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  // 1) Messaggio di conferma (conferma di tipo Testo): #gform_confirmation_message_N.\n  var el = {{Click Element}};\n  var id = (el && el.id) || {{Click ID}} || '';\n  var m = String(id).match(/gform_confirmation_message_(\\d+)/);\n  if (m) { return m[1]; }\n  // 2) Pagina di ringraziamento: redirect di Gravity Forms con ?mb_form={form_id}.\n  if ({{Event}} === 'gtm.dom') {\n    var q = String({{URL - mb_form}} || '');\n    if (/^\\d+$/.test(q)) { return q; }\n  }\n  return undefined;\n}"
           }
@@ -2210,7 +2210,7 @@
         "notes": "1-4 se il form inviato corrisponde a CFG - Form N ID, altrimenti 0.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  var id = {{JS - Form ID inviato}};\n  if (!id) { return 0; }\n  var slots = [{{CFG - Form 1 ID}}, {{CFG - Form 2 ID}}, {{CFG - Form 3 ID}}, {{CFG - Form 4 ID}}];\n  for (var i = 0; i < slots.length; i++) {\n    var v = String(slots[i] == null ? '' : slots[i]).replace(/^\\s+|\\s+$/g, '');\n    if (v !== '' && v !== '-' && v === String(id)) { return i + 1; }\n  }\n  return 0;\n}"
           }
@@ -2227,7 +2227,7 @@
         "notes": "Nome evento GA4 dello slot; per form non mappati restituisce form_inviato.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  var n = {{JS - Form slot}};\n  var e = ['', {{CFG - Form 1 evento}}, {{CFG - Form 2 evento}}, {{CFG - Form 3 evento}}, {{CFG - Form 4 evento}}][n];\n  e = String(e == null ? '' : e).replace(/^\\s+|\\s+$/g, '');\n  return (n && e && e !== '-') ? e : 'form_inviato';\n}"
           }
@@ -2244,7 +2244,7 @@
         "notes": "Etichetta Ads per il form inviato: propria, predefinita o vuota ('-' / form non mappato).",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  var clean = function (v) { v = String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, ''); return v === '-' ? '' : v; };\n  var n = {{JS - Form slot}};\n  if (!n) { return ''; }\n  var raw = String(['', {{CFG - Form 1 Ads label}}, {{CFG - Form 2 Ads label}}, {{CFG - Form 3 Ads label}}, {{CFG - Form 4 Ads label}}][n] || '').replace(/^\\s+|\\s+$/g, '');\n  if (raw === '-') { return ''; }\n  if (raw === '' || raw.toLowerCase() === 'predefinita') { return clean({{CFG - Ads label Form (predefinita)}}); }\n  return raw;\n}"
           }
@@ -2260,17 +2260,17 @@
         "type": "v",
         "parameter": [
           {
-            "type": "integer",
+            "type": "INTEGER",
             "key": "dataLayerVersion",
             "value": "2"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "setDefaultValue",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "name",
             "value": "ecommerce"
           }
@@ -2286,17 +2286,17 @@
         "type": "v",
         "parameter": [
           {
-            "type": "integer",
+            "type": "INTEGER",
             "key": "dataLayerVersion",
             "value": "2"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "setDefaultValue",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "name",
             "value": "ecommerce.value"
           }
@@ -2312,22 +2312,22 @@
         "type": "v",
         "parameter": [
           {
-            "type": "integer",
+            "type": "INTEGER",
             "key": "dataLayerVersion",
             "value": "2"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "setDefaultValue",
             "value": "true"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "defaultValue",
             "value": "EUR"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "name",
             "value": "ecommerce.currency"
           }
@@ -2343,17 +2343,17 @@
         "type": "v",
         "parameter": [
           {
-            "type": "integer",
+            "type": "INTEGER",
             "key": "dataLayerVersion",
             "value": "2"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "setDefaultValue",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "name",
             "value": "ecommerce.transaction_id"
           }
@@ -2370,17 +2370,17 @@
         "notes": "GTM4WP: SHA-256 dell'email di fatturazione (solo nella pagina ordine ricevuto).",
         "parameter": [
           {
-            "type": "integer",
+            "type": "INTEGER",
             "key": "dataLayerVersion",
             "value": "2"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "setDefaultValue",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "name",
             "value": "orderData.customer.billing.email_hash"
           }
@@ -2397,17 +2397,17 @@
         "notes": "GTM4WP: SHA-256 del telefono di fatturazione.",
         "parameter": [
           {
-            "type": "integer",
+            "type": "INTEGER",
             "key": "dataLayerVersion",
             "value": "2"
           },
           {
-            "type": "boolean",
+            "type": "BOOLEAN",
             "key": "setDefaultValue",
             "value": "false"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "name",
             "value": "orderData.customer.billing.phone_hash"
           }
@@ -2424,7 +2424,7 @@
         "notes": "Oggetto per le conversioni avanzate Google Ads (dati già hashati da GTM4WP).",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  var ok = function (h) { return typeof h === 'string' && /^[a-f0-9]{64}$/i.test(h); };\n  var e = {{DLV - Email hash}}, p = {{DLV - Telefono hash}}, d = {};\n  if (ok(e)) { d.sha256_email_address = e.toLowerCase(); }\n  if (ok(p)) { d.sha256_phone_number = p.toLowerCase(); }\n  return (d.sha256_email_address || d.sha256_phone_number) ? d : undefined;\n}"
           }
@@ -2440,12 +2440,12 @@
         "type": "awec",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "mode",
             "value": "CODE"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "dataSource",
             "value": "{{JS - Dati utente acquisto}}"
           }
@@ -2462,7 +2462,7 @@
         "notes": "Converte l'evento GA4 nel corrispondente evento standard Meta.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  return {\n    view_item: 'ViewContent',\n    add_to_cart: 'AddToCart',\n    begin_checkout: 'InitiateCheckout',\n    add_payment_info: 'AddPaymentInfo',\n    purchase: 'Purchase'\n  }[{{Event}}];\n}"
           }
@@ -2479,7 +2479,7 @@
         "notes": "Parametri Meta (content_ids, contents, value, currency, num_items) costruiti da ecommerce.items GA4.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  var ec = {{DLV - ecommerce}} || {};\n  var items = ec.items || [];\n  var ids = [], contents = [], num = 0, total = 0;\n  for (var i = 0; i < items.length; i++) {\n    var it = items[i] || {};\n    var q = Number(it.quantity) || 1;\n    var id = String(it.item_id || it.id || '');\n    ids.push(id);\n    contents.push({ id: id, quantity: q, item_price: Number(it.price) || 0 });\n    num += q;\n    total += (Number(it.price) || 0) * q;\n  }\n  var o = { content_type: 'product', content_ids: ids, contents: contents, currency: ec.currency || {{DLV - ecommerce.currency}} };\n  o.value = (ec.value !== undefined && ec.value !== null) ? Number(ec.value) : Math.round(total * 100) / 100;\n  if ({{Event}} === 'begin_checkout' || {{Event}} === 'purchase') { o.num_items = num; }\n  return o;\n}"
           }
@@ -2496,7 +2496,7 @@
         "notes": "ID conversione numerico (toglie un eventuale 'AW-' inserito per errore).",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  return String({{CFG - Ads ID}} || '').replace(/^\\s*AW-/i, '').replace(/\\s+/g, '');\n}"
           }
@@ -2513,7 +2513,7 @@
         "notes": "ID del tag Google Ads nel formato AW-XXXXXXXXX.",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "javascript",
             "value": "function() {\n  return 'AW-' + {{JS - Ads conversion ID}};\n}"
           }
@@ -2530,12 +2530,12 @@
         "notes": "Parametro ?mb_form= della pagina di ringraziamento (redirect di Gravity Forms con query string mb_form={form_id}).",
         "parameter": [
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "component",
             "value": "QUERY"
           },
           {
-            "type": "template",
+            "type": "TEMPLATE",
             "key": "queryKey",
             "value": "mb_form"
           }
@@ -2599,55 +2599,55 @@
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "pageUrl",
+        "type": "PAGE_URL",
         "name": "Page URL"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "pageHostname",
+        "type": "PAGE_HOSTNAME",
         "name": "Page Hostname"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "pagePath",
+        "type": "PAGE_PATH",
         "name": "Page Path"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "referrer",
+        "type": "REFERRER",
         "name": "Referrer"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "event",
+        "type": "EVENT",
         "name": "Event"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "clickElement",
+        "type": "CLICK_ELEMENT",
         "name": "Click Element"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "clickClasses",
+        "type": "CLICK_CLASSES",
         "name": "Click Classes"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "clickId",
+        "type": "CLICK_ID",
         "name": "Click ID"
       },
       {
         "accountId": "6005512286",
         "containerId": "267253421",
-        "type": "clickUrl",
+        "type": "CLICK_URL",
         "name": "Click URL"
       }
     ],
