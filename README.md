@@ -35,6 +35,10 @@ Plugin WordPress leggero per installare il CMP **GetTerms** senza il plugin uffi
 
 Finché non spunti **Attiva sul sito**, il plugin non stampa nulla: puoi configurarlo in anticipo senza toccare il sito.
 
+## Procedura di lavoro (skill)
+
+In `skills/getterms-gtm-setup/SKILL.md` c'è la procedura completa da seguire per ogni installazione o migrazione: analisi (tipo di sito vetrina/e-commerce, pagamenti, form), GetTerms, GTM (con GTM4WP per WooCommerce), sito, verifica e chiusura. Si può caricare come skill in Claude o usare come checklist. Contiene solo indicazioni generiche, nessun dato dei clienti.
+
 ## Installazione su un sito
 
 1. Scarica `mb-getterms.zip` dall'ultima [release](../../releases/latest), poi in WordPress vai su Plugin → Aggiungi nuovo → Carica.
