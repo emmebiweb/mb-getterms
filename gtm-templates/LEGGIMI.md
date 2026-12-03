@@ -1,5 +1,22 @@
 # Template GTM mB – Guida rapida (v1.0)
 
+## Prima di tutto: che tipo di sito è (obbligatorio)
+Va deciso **prima** di scegliere la demo GetTerms e il template GTM. Se si sbaglia, il sito resta senza tracciamento e-commerce senza che nessuno se ne accorga.
+
+1. Controlla i plugin attivi e i contenuti:
+   - WooCommerce (o altro e-commerce) attivo, con prodotti pubblicati e carrello/checkout raggiungibili → **e-commerce**;
+   - altrimenti → **sito vetrina**.
+2. **E-commerce**:
+   - demo GetTerms **XXX-DEMO ECOMMERCE**;
+   - template **mB-GTM-Template-Ecommerce.json**;
+   - plugin **GTM4WP** attivo e configurato: inserimento del codice GTM **disattivato / Off** (il container lo carica già il plugin mB GetTerms: due inserimenti = container doppio), integrazione **WooCommerce** con gli eventi e-commerce GA4 attiva;
+   - plugin mB GetTerms, scheda GTM: attiva il completamento delle liste prodotti di GTM4WP se il tema usa griglie proprie (es. Impreza);
+   - verifica in Anteprima: `view_item`, `add_to_cart`, `view_cart`, `begin_checkout` (e `purchase` con un ordine di test, se il cliente lo consente).
+   - Con pagamento solo a bonifico `purchase` parte sulla pagina «ordine ricevuto» anche se l'ordine è ancora da pagare: dillo al cliente.
+3. **Sito vetrina**: demo **XXX-DEMO SITO WEB** e template **mB-GTM-Template-SitoWeb.json**; GTM4WP non serve (se presente e inattivo, lascialo spento).
+4. **Form**, in entrambi i casi: controlla il tipo di conferma di **ogni** form Gravity Forms (*Testo*, *Pagina*, *Reindirizzamento*) prima di configurare il tracciamento, e per *Pagina*/*Reindirizzamento* imposta la query string `mb_form={form_id}`. Un tracciamento basato sul messaggio di conferma non scatta mai se il form reindirizza.
+5. **Pixel di altre piattaforme** (OpenAI Ads, TikTok, LinkedIn…): devono partire solo con il consenso pubblicità (`ad_storage`, `ad_user_data`, `ad_personalization`) e vanno aggiunti nella Privacy (servizi pubblicitari) e in Cookie Management (categoria Advertising).
+
 Due file:
 - **mB-GTM-Template-SitoWeb.json**: sito vetrina (form, click, GA4, Ads, Meta)
 - **mB-GTM-Template-Ecommerce.json**: come sopra + e-commerce WooCommerce (richiede il plugin **GTM4WP** con l'integrazione WooCommerce attiva)
