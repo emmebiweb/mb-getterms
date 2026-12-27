@@ -30,10 +30,11 @@ Regola generale: sui siti dei clienti prima **analisi in sola lettura**, poi **o
 1. Duplica la demo giusta: **XXX-DEMO SITO WEB** (vetrina) o **XXX-DEMO ECOMMERCE**. Inserisci nome, sede, **URL reale** (non si cambia dopo) e lingua.
 2. *Company Details*: nome commerciale, nome visualizzato secondo la convenzione dell'account, ragione sociale.
 3. Sostituisci tutti i segnaposto `XXX` e `xxx-` in ogni policy. Termini: responsabilità minima **100 €**, risoluzione informale **30 giorni**.
-4. Servizi di terze parti: togli quelli non usati (newsletter, Meta, Google Ads, corrieri…) e aggiungi quelli reali (hosting, antispam, gateway di pagamento, pixel pubblicitari).
-5. Sito vetrina: elimina *Acceptable Use*. E-commerce: adatta Termini e Politica di reso al caso reale (es. alimenti deperibili → recesso escluso ai sensi dell'art. 59, lett. d, del Codice del Consumo, con procedura per prodotti danneggiati o non conformi).
-6. *Appearance*: colori del brand (banner *Card* in basso a sinistra). Salva **Configuration** e **Content**; in *Content* imposta l'URL della Cookie Policy del sito.
-7. Verifica il widget pubblicato (`https://gettermscmp.com/cookie-consent/widget/{uuid}/it?auto=true`): rifiuto in un clic, blocco degli script, colori e link corretti.
+4. **Cookie Policy, primo blocco (obbligatorio)**: la duplicazione della demo **non copia** i contenuti personalizzati. In *Custom Content* → *Header Information* sostituisci gli ultimi due paragrafi con quelli della demo, **in ogni lingua** (cercare `XXX` non basta: il testo generico non contiene segnaposto e passa inosservato). Il testo generico dice che la policy non copre i cookie di terze parti e rimanda solo alle impostazioni del browser; quello corretto rimanda al banner e al pannello preferenze. Vale per qualsiasi sezione personalizzata nella demo: quelle modificate sono contrassegnate *Edited*.
+5. Servizi di terze parti: togli quelli non usati (newsletter, Meta, Google Ads, corrieri…) e aggiungi quelli reali (hosting, antispam, gateway di pagamento, pixel pubblicitari).
+6. Sito vetrina: elimina *Acceptable Use*. E-commerce: adatta Termini e Politica di reso al caso reale (es. alimenti deperibili → recesso escluso ai sensi dell'art. 59, lett. d, del Codice del Consumo, con procedura per prodotti danneggiati o non conformi).
+7. *Appearance*: colori del brand (banner *Card* in basso a sinistra). Salva **Configuration** e **Content**; in *Content* imposta l'URL della Cookie Policy del sito.
+8. Verifica il widget pubblicato (`https://gettermscmp.com/cookie-consent/widget/{uuid}/it?auto=true`): rifiuto in un clic, blocco degli script, colori e link corretti.
 
 ## 3. GTM
 1. Area di lavoro nuova, **non pubblicata**. Attiva le variabili integrate **Click** (Element, ID, Classes, Target, Text, URL) prima di applicare il template.
@@ -56,6 +57,7 @@ Regola generale: sui siti dei clienti prima **analisi in sola lettura**, poi **o
 ## 5. Verifica
 - Banner presente una sola volta con Preferenze, Rifiuta tutto e Accetta; GTM caricato una sola volta.
 - Consenso iniziale *denied* (tranne security), dopo «Accetta» *granted*, e richieste GA4 con l'ID corretto.
+- Cookie Policy pubblicata, in ogni lingua: il primo blocco cita il banner dei cookie e **non** contiene la frase generica «non contempla i loro cookie».
 - Pagine legali senza segnaposto né shortcode visibili; form con il nuovo testo di consenso; menu aggiornati.
 - E-commerce: nel dataLayer `view_item_list`, `view_item`, `add_to_cart`, `view_cart`, `begin_checkout`; `purchase` solo con un ordine di test autorizzato.
 - Test che generano dati reali (form inviati, ordini, conversioni): solo con ok, e se un test ne genera uno va dichiarato.
