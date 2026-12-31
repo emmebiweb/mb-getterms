@@ -95,6 +95,10 @@ function mb_gt_sanitize_settings( $input ) {
 	$out['gtm_enabled']  = empty( $input['gtm_enabled'] ) ? 0 : 1;
 	$out['gtm_noscript'] = empty( $input['gtm_noscript'] ) ? 0 : 1;
 	$out['gtm4wp_lists'] = empty( $input['gtm4wp_lists'] ) ? 0 : 1;
+	// L'interruttore Meta si vede solo con Facebook for WooCommerce attivo: altrimenti il valore resta quello salvato.
+	if ( isset( $input['_meta_consent_shown'] ) ) {
+		$out['meta_consent'] = empty( $input['meta_consent'] ) ? 0 : 1;
+	}
 	$out['cookie_list']  = empty( $input['cookie_list'] ) ? 0 : 1;
 	$out['btn_home_only'] = empty( $input['btn_home_only'] ) ? 0 : 1;
 
@@ -445,6 +449,9 @@ function mb_gt_render_settings_page() {
 					mb_gt_row( '<label for="mb-gt-gtm">ID container</label>', '<input type="text" id="mb-gt-gtm" name="' . $f( 'gtm_id' ) . '" value="' . esc_attr( $s['gtm_id'] ) . '" class="regular-text code" placeholder="GTM-XXXXXXX">', '', 'mb-gt-dep-gtm' );
 					mb_gt_row( 'Noscript', mb_gt_toggle( 'gtm_noscript', $s['gtm_noscript'], 'Aggiungi l\'iframe noscript dopo <body>' ), 'Richiede un tema con <code>wp_body_open</code>.', 'mb-gt-dep-gtm' );
 					mb_gt_row( 'Liste prodotti', mb_gt_toggle( 'gtm4wp_lists', $s['gtm4wp_lists'], 'Completa view_item_list di GTM4WP per le griglie del tema' ), 'Per i temi che disegnano shop e categorie con una griglia propria (Impreza, XStore...): aggiunge i dati prodotto di GTM4WP che mancano, senza doppioni. Copre shop, categorie, tag e ricerca; richiede GTM4WP con e-commerce attivo.' );
+					if ( mb_gt_meta_plugin_active() ) {
+						mb_gt_row( 'Facebook for WooCommerce', '<input type="hidden" name="' . $f( '_meta_consent_shown' ) . '" value="1">' . mb_gt_toggle( 'meta_consent', $s['meta_consent'], 'Trattieni gli eventi Meta fino al consenso Marketing' ), 'Pixel e Conversions API partono solo dopo il consenso Marketing dato nel banner e si fermano se viene revocato. Quando cambi questa opzione la cache delle pagine viene svuotata (SiteGround, WP Rocket, LiteSpeed): con altri sistemi di cache svuotala a mano.' );
+					}
 					?>
 				</div>
 				<div class="mb-gt-card mb-gt-card--note">

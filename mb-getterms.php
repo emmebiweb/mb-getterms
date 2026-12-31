@@ -3,7 +3,7 @@
  * Plugin Name:       mB GetTerms Consent
  * Plugin URI:        https://github.com/emmebiweb/mb-getterms
  * Description:       Installa il CMP GetTerms (blocker + banner) come primo script dell'head, seguito da Google Tag Manager, più le policy GetTerms via shortcode. Alternativa leggera al plugin ufficiale, pensata per Google Consent Mode gestito in GTM.
- * Version:           1.4.11
+ * Version:           1.5.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            mB
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MB_GT_VERSION', '1.4.11' );
+define( 'MB_GT_VERSION', '1.5.0' );
 define( 'MB_GT_FILE', __FILE__ );
 define( 'MB_GT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MB_GT_URL', plugin_dir_url( __FILE__ ) );
@@ -83,6 +83,8 @@ function mb_gt_defaults() {
 		'policy_privacy_page' => 0,
 		// Completa view_item_list di GTM4WP per le griglie prodotti dei temi.
 		'gtm4wp_lists'        => 0,
+		// Collega il consenso Marketing a Facebook for WooCommerce (pixel e Conversions API).
+		'meta_consent'        => 0,
 		// Elenco dei cookie (dal banner) e pulsante preferenze sotto la Cookie Policy.
 		'cookie_list'         => 1,
 	);
@@ -126,6 +128,7 @@ require_once MB_GT_DIR . 'includes/sync.php';
 require_once MB_GT_DIR . 'includes/frontend.php';
 require_once MB_GT_DIR . 'includes/updater.php';
 require_once MB_GT_DIR . 'includes/gtm4wp-lists.php';
+require_once MB_GT_DIR . 'includes/meta-consent.php';
 require_once MB_GT_DIR . 'includes/cookie-list.php';
 require_once MB_GT_DIR . 'includes/preferences-link.php';
 
