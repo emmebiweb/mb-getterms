@@ -65,6 +65,7 @@ Regola generale: sui siti dei clienti prima **analisi in sola lettura**, poi **o
 - Scansione cookie GetTerms; disattiva i cookie dei vecchi CMP e classifica quelli non classificati (la cache del banner dura qualche minuto).
 
 ## 6. Chiusura
+- **Promemoria obbligatorio, in evidenza e separato dagli altri punti**: «Panoramica del consenso» va attivata a mano in ogni contenitore (GTM → Amministrazione → Impostazioni contenitore), perché i connettori GTM in genere non hanno questo comando. Il lavoro non è chiuso finché il responsabile del progetto non conferma di averla attivata.
 - Elimina copie di sicurezza e file temporanei dal server solo dopo l'ok.
 - Disattiva gli strumenti di accesso remoto usati per il lavoro, se previsto.
 - Nei repository pubblici solo indicazioni generiche: mai dati dei clienti, ID, token o credenziali.
