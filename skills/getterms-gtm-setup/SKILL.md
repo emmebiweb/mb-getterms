@@ -49,14 +49,26 @@ Regola generale: sui siti dei clienti prima **analisi in sola lettura**, poi **o
 
 ## 4. Sito (dopo l'ok)
 1. Copia di sicurezza di ciò che si modifica (in un file il cui nome non contenga `cmplz`).
-2. Installa mB GetTerms Consent dall'ultima release; configura token, lingua, GTM, pulsante preferenze, pagine delle policy, elenco cookie. Attiva sul sito solo quando GTM è pronto e il vecchio CMP è disattivato.
+2. Installa mB GetTerms Consent dall'ultima release; configura token, lingua, GTM, pulsante preferenze, pagine delle policy, elenco cookie e aspetto (vedi *Cosa può fare il plugin*). Attiva sul sito solo quando GTM è pronto e il vecchio CMP è disattivato.
 3. Pagine: Privacy e Cookie con `[mb_getterms_policy type="privacy"]` e `[mb_getterms_policy type="cookie"]`. **I Termini vanno sempre nella pagina Note legali**, sotto i dati aziendali (`[mb_getterms_policy type="terms"]`). Le Condizioni di vendita proprie del cliente le scrive il cliente: non sostituirle con i Termini GetTerms.
 4. Consenso nei form: «Confermo di aver letto l'informativa sulla privacy e autorizzo il trattamento dei miei dati personali, nel rispetto della normativa vigente, per dare seguito alla mia richiesta.», con «informativa sulla privacy» linkata alla pagina privacy in una nuova scheda.
 5. Migrazione da Complianz: segui la sezione dedicata del LEGGIMI (vecchio CMP disattivato → plugin attivo e GTM pubblicato subito → pulizia solo dopo verifica e ok).
 6. Svuota tutte le cache.
 
+### Cosa può fare il plugin (dalla 1.6.0): usa le opzioni prima di scrivere codice
+Riferimento completo: `README.md`. Scrivi CSS o PHP nel tema figlio solo per ciò che qui manca.
+- **Pulsante preferenze** (Aspetto): stile, forma, colori, misure, angolo dello schermo (alto/basso, sinistra/destra), distanze, solo in home, nascosto su telefono (solo se nella pagina c'è il link `#preferenze-cookie`).
+- **Posizione del banner** (Aspetto): alto/basso, sinistra/centro/destra, distanze; valori separati per desktop, tablet e telefono. Vuoto = eredita.
+- **Posizione diversa in alcune pagine**: home e/o pagine scelte. Usala se il banner copre foto o titolo dell'apertura.
+- **Banner compatto**: larghezza massima, spazio interno, altezza dei pulsanti, pulsanti su una riga, angoli. Accetta e Rifiuta restano sempre uguali per dimensione ed evidenza.
+- **Barre fisse del tema**: imposta `--mb-gt-offset-bottom` (o `--mb-gt-offset-top`) nel CSS del tema; pulsante e banner si spostano da soli.
+- **Testi legali** (Policy): carattere e titoli del tema (acceso di default), dimensioni H1–H4, «Nascondi il titolo della policy» per evitare il doppio titolo in Privacy e Cookie Policy, `titolo="si|no"` nello shortcode per i casi singoli.
+- **Ultima risorsa**: filtro `mb_gt_widget_css` (il banner è in uno Shadow DOM, il CSS del sito non lo raggiunge).
+- **Siti già attivi**: non cambiare classi, ID, shortcode o nomi delle opzioni. Togli il vecchio codice del tema figlio solo dopo aver impostato l'opzione equivalente e verificato desktop e telefono.
+
 ## 5. Verifica
 - Banner presente una sola volta con Preferenze, Rifiuta tutto e Accetta; GTM caricato una sola volta.
+- Banner e pulsante preferenze, su desktop e telefono: non coprono titolo, pulsanti fissi, chat o accessibilità; nelle pagine legali niente doppio titolo e carattere del sito.
 - Consenso iniziale *denied* (tranne security), dopo «Accetta» *granted*, e richieste GA4 con l'ID corretto.
 - Cookie Policy pubblicata, in ogni lingua: il primo blocco cita il banner dei cookie e **non** contiene la frase generica «non contempla i loro cookie».
 - Pagine legali senza segnaposto né shortcode visibili; form con il nuovo testo di consenso; menu aggiornati.

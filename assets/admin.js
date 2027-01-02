@@ -153,8 +153,63 @@
 			var p = el.getAttribute('data-show-if').split('=');
 			el.hidden = val(p[0]) !== p[1];
 		});
+		document.querySelectorAll('.mb-gt-dep-alt').forEach(function (el) { el.hidden = !checked('alt_banner'); });
 		preview();
+		bannerPreview();
 	}
+
+	/* ---------- Posizione del banner: dispositivi e anteprima ---------- */
+	var shown = { set: 'banner', device: '' };
+	var SCREENS = { '': [1280, 800, 'Desktop'], _t: [820, 1100, 'Tablet'], _m: [390, 780, 'Telefono'] };
+	function raw(key) {
+		var el = form.querySelector('[data-key="' + key + '"]');
+		return el ? el.value : '';
+	}
+	function resolve(key) {
+		var chain = [], d = shown.device, out = '';
+		if (shown.set === 'alt_banner') { chain.push('alt_banner_' + key + d, 'alt_banner_' + key); }
+		chain.push('banner_' + key + d, 'banner_' + key);
+		chain.some(function (k) { out = raw(k); return out !== ''; });
+		return out;
+	}
+	function bannerPreview() {
+		var screen = document.querySelector('.mb-gt-preview__screen');
+		if (!screen) { return; }
+		if (shown.set === 'alt_banner' && !checked('alt_banner')) { shown.set = 'banner'; }
+		var size = SCREENS[shown.device], phone = shown.device === '_m';
+		var scale = Math.min(232 / size[0], 260 / size[1]);
+		var box = screen.firstElementChild, auto = phone ? 15 : 30;
+		var px = function (v) { return Math.round(v * scale * 10) / 10 + 'px'; };
+		var dist = function (key) { var n = parseInt(resolve(key), 10); return isNaN(n) ? auto : n; };
+		var x = dist('x'), y = dist('y'), h = resolve('h') || 'left', top = resolve('v') === 'top';
+		var width = phone ? size[0] - 2 * x : Math.min(parseInt(raw('banner_max_width'), 10) || 400, size[0] - 2 * x);
+		screen.style.width = px(size[0]);
+		screen.style.height = px(size[1]);
+		box.style.width = px(Math.max(60, width));
+		box.style.top = top ? px(y) : 'auto';
+		box.style.bottom = top ? 'auto' : px(y);
+		box.style.left = h === 'left' ? px(x) : (h === 'center' ? '50%' : 'auto');
+		box.style.right = h === 'right' ? px(x) : 'auto';
+		box.style.transform = h === 'center' ? 'translateX(-50%)' : 'none';
+		document.getElementById('mb-gt-banner-caption').textContent = size[2] + (shown.set === 'alt_banner' ? ', pagine scelte' : '');
+	}
+	document.querySelectorAll('.mb-gt-pos').forEach(function (pos) {
+		var set = pos.getAttribute('data-pos');
+		pos.querySelectorAll('[data-device]').forEach(function (b) {
+			b.addEventListener('click', function () {
+				var d = b.getAttribute('data-device');
+				pos.querySelectorAll('[data-device]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+				pos.querySelectorAll('[data-device-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-device-panel') !== d; });
+				shown = { set: set, device: d };
+				bannerPreview();
+			});
+		});
+		pos.addEventListener('focusin', function () {
+			var on = pos.querySelector('[data-device][aria-pressed="true"]');
+			shown = { set: set, device: on ? on.getAttribute('data-device') : '' };
+			bannerPreview();
+		});
+	});
 
 	/* ---------- Anteprima pulsante ---------- */
 	function num(key, def) {
@@ -163,8 +218,12 @@
 		return isNaN(n) ? def : n;
 	}
 	function color(key) {
-		var el = form && form.querySelector('.mb-gt-colorpicker[data-key="' + key + '"]');
-		return el ? el.value : '';
+		var el = form && form.querySelector('.mb-gt-colorhex[data-key="' + key + '"]');
+		return el && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(el.value) ? el.value : '';
+	}
+	function setLabel(key, text) {
+		var el = document.querySelector('[data-label="' + key + '"]');
+		if (el) { el.textContent = text; }
 	}
 	var hovering = false;
 	function preview() {
@@ -184,8 +243,15 @@
 		btn.style.setProperty('--mb-icon-size', Math.round(Math.min(w, h) * 0.56) + 'px');
 		btn.style.left = right ? 'auto' : Math.min(num('btn_offset_x', 0), 40) + 'px';
 		btn.style.right = right ? Math.min(num('btn_offset_x', 0), 40) + 'px' : 'auto';
-		btn.style.bottom = Math.min(num('btn_offset_y', 20), 40) + 'px';
-		stage.classList.toggle('is-right', right);
+		var top = val('btn_vside') === 'top';
+		var y = Math.min(num('btn_offset_y', 20), 90) + 'px';
+		btn.style.top = top ? y : 'auto';
+		btn.style.bottom = top ? 'auto' : y;
+		stage.querySelectorAll('.mb-gt-corner').forEach(function (c) {
+			c.setAttribute('aria-pressed', c.getAttribute('data-corner') === (top ? 'top' : 'bottom') + '-' + (right ? 'right' : 'left') ? 'true' : 'false');
+		});
+		setLabel('btn_offset_y', top ? 'Dall\'alto' : 'Dal basso');
+		setLabel('btn_offset_x', right ? 'Da destra' : 'Da sinistra');
 	}
 	var pbtn = document.querySelector('.mb-gt-preview__btn');
 	if (pbtn) {
@@ -193,17 +259,46 @@
 		pbtn.addEventListener('mouseleave', function () { hovering = false; preview(); });
 	}
 
-	/* ---------- Selettore colori di WordPress ---------- */
-	if (window.jQuery && jQuery.fn.wpColorPicker) {
-		jQuery('.mb-gt-colorpicker').wpColorPicker({
-			change: function (e, ui) { e.target.value = ui.color.toString(); preview(); },
-			clear: function () { setTimeout(preview, 0); }
+	/* ---------- Angoli cliccabili dell'anteprima ---------- */
+	document.querySelectorAll('.mb-gt-corner').forEach(function (c) {
+		c.addEventListener('click', function () {
+			var pos = c.getAttribute('data-corner').split('-');
+			form.querySelector('[name$="[btn_vside]"][value="' + pos[0] + '"]').checked = true;
+			form.querySelector('[name$="[btn_side]"][value="' + pos[1] + '"]').checked = true;
+			form.dispatchEvent(new Event('change'));
 		});
+	});
+
+	/* ---------- Colori: campione e codice restano allineati ---------- */
+	document.querySelectorAll('.mb-gt-color').forEach(function (box) {
+		var swatch = box.querySelector('input[type=color]');
+		var hex = box.querySelector('.mb-gt-colorhex');
+		swatch.addEventListener('input', function () { hex.value = swatch.value; });
+		hex.addEventListener('input', function () {
+			var v = hex.value.trim();
+			if (v && v.charAt(0) !== '#') { v = '#' + v; }
+			if (/^#[0-9a-f]{3}$/i.test(v)) { v = v.replace(/([0-9a-f])/gi, '$1$1'); }
+			if (/^#[0-9a-f]{6}$/i.test(v)) { swatch.value = v.toLowerCase(); }
+		});
+		// Uscendo dal campo il codice torna sempre valido.
+		hex.addEventListener('blur', function () { if (hex.value !== swatch.value) { hex.value = swatch.value; form.dispatchEvent(new Event('change')); } });
+	});
+
+	/* ---------- Modifiche non salvate ---------- */
+	var stateEl = document.querySelector('.mb-gt-savebar__state');
+	function snapshot() { return new URLSearchParams(new FormData(form)).toString(); }
+	var saved = form ? snapshot() : '';
+	function dirty() {
+		var on = snapshot() !== saved;
+		saveBar.classList.toggle('is-dirty', on);
+		if (stateEl.textContent !== (on ? 'Modifiche non salvate' : '')) { stateEl.textContent = on ? 'Modifiche non salvate' : ''; }
 	}
 
 	if (form) {
 		form.addEventListener('change', deps);
 		form.addEventListener('input', deps);
+		form.addEventListener('change', dirty);
+		form.addEventListener('input', dirty);
 		deps();
 	}
 

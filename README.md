@@ -16,17 +16,24 @@ Plugin WordPress leggero per installare il CMP **GetTerms** senza il plugin uffi
 - Mostra un avviso se ci sono altri CMP attivi (Complianz, Cookiebot, CookieYes, iubenda...) o plugin che potrebbero inserire GTM due volte.
 - Ha il pulsante **Verifica homepage**, che controlla che il banner ci sia una sola volta e sia il primo script, che GTM ci sia una sola volta e venga caricato dopo il banner, e che non ci siano altri CMP.
 - Si aggiorna automaticamente dalle release di questo repository.
-- **Pulsante preferenze cookie** (quello fisso che riapre il banner): stile originale GetTerms oppure **personalizzato**, con forma quadrata o tonda, colori di sfondo, del passaggio del mouse e dell'icona, dimensioni, lato e distanze. Il widget GetTerms usa uno Shadow DOM che il CSS del tema non raggiunge: il plugin inserisce lo stile direttamente nel widget e lo ripristina quando il widget si ridisegna. Il pulsante resta quello originale, con la stessa funzione e la stessa accessibilità.
+- **Pulsante preferenze cookie** (quello fisso che riapre il banner): stile originale GetTerms oppure **personalizzato**, con forma quadrata o tonda, colori di sfondo, del passaggio del mouse e dell'icona, dimensioni, angolo dello schermo (alto o basso, sinistra o destra: alto dalla 1.6.0) e distanze. Il widget GetTerms usa uno Shadow DOM che il CSS del tema non raggiunge: il plugin inserisce lo stile direttamente nel widget e lo ripristina quando il widget si ridisegna. Il pulsante resta quello originale, con la stessa funzione e la stessa accessibilità.
 - **Link alle policy nel banner**: puoi scegliere le pagine del sito (Cookie Policy e Privacy Policy) a cui far puntare i link del banner, al posto delle pagine ospitate da GetTerms. Dalla 1.4.11 i link si aprono in una nuova scheda e vengono sostituiti anche i segnaposto rimasti dalle proprietà demo (dominio «xxx-…», es. xxx-dominio.it).
-- Pagina impostazioni a schede (Generale, Google Tag Manager, Aspetto, Policy, Verifica), con il selettore colori di WordPress e l'anteprima dal vivo del pulsante preferenze.
-- **Distanza del banner dal basso**: alza il banner (card, pill o popup) per non coprire pulsanti fissi come WhatsApp o la chat.
+- Pagina impostazioni a schede (Generale, Google Tag Manager, Aspetto, Policy, Verifica), con l'anteprima dal vivo del pulsante preferenze (gli angoli si cliccano) e della posizione del banner. Il pulsante Salva resta sempre visibile e segnala le modifiche non salvate.
+- **Posizione del banner** (dalla 1.6.0, scheda Aspetto → *Banner*): in alto o in basso, a sinistra, al centro o a destra, con distanza dal bordo e dai lati. Valori separati per desktop, tablet (fino a 1024 px) e telefono (fino a 600 px): i campi vuoti ereditano dal desktop, e su desktop seguono GetTerms. Vale per gli stili card e pill; lo stile a tutta larghezza segue solo alto o basso, popup e TCF restano al centro. Le distanze sono quelle reali dal bordo dello schermo.
+- **Posizione diversa in alcune pagine** (dalla 1.6.0): una seconda posizione per la home e/o le pagine scelte, ad esempio in alto in home per non coprire foto e titolo. È compatibile con la cache di pagina.
+- **Banner compatto** (dalla 1.6.0): larghezza massima, spazio interno, altezza dei pulsanti e pulsanti su una riga (larghi uguali, vanno a capo solo se il testo non ci sta). Le misure valgono allo stesso modo per Accetta, Rifiuta e Preferenze.
+- **Convivenza con le barre fisse** (dalla 1.6.0): pulsante e banner si spostano da soli se il tema imposta una variabile CSS (vedi *Personalizzare dal tema*).
 - **Angoli dei pulsanti del banner**: raggio in px per i pulsanti Accetta / Rifiuta / Preferenze / Salva, sia nel banner sia nella finestra preferenze (vuoto = come impostato in GetTerms).
 - **Angoli del banner** (dalla 1.4.6): raggio in px del banner (card, pill o popup) e della finestra preferenze; 0 = squadrati, vuoto = come impostato in GetTerms.
 - **Pulsante preferenze solo in home** (dalla 1.4.6, scheda Aspetto): nelle altre pagine il pulsante non compare e la scelta si cambia da un link «Preferenze cookie».
+- **Pulsante preferenze nascosto su telefono** (dalla 1.6.0, scheda Aspetto): solo nelle pagine che contengono un link `#preferenze-cookie` o `#cookie-preferences`, ad esempio nel menu. Dove il link manca il pulsante resta, perché cambiare scelta deve essere sempre possibile.
 - **Link «Preferenze cookie»** (dalla 1.4.6): una voce di menu personalizzata con URL `#preferenze-cookie` (es. nel menu del footer) riapre il banner; in alternativa lo shortcode `[mb_getterms_preferences_link]` (testo nella lingua del banner, oppure `testo="..."`).
 - **Liste prodotti per GTM4WP** (opzione nella scheda Google Tag Manager, spenta di default): molti temi (Impreza, XStore...) disegnano shop e categorie con una griglia propria che non chiama l'hook di WooCommerce usato da GTM4WP, quindi `view_item_list` non parte. Con l'opzione attiva, sulle pagine shop, categoria, tag e ricerca il plugin aggiunge i dati prodotto di GTM4WP che mancano (generati da GTM4WP stesso, senza doppioni) e l'evento torna a funzionare. Non copre caroselli o griglie in pagine normali, né i prodotti caricati con "carica altri".
 - **Consenso per Facebook for WooCommerce** (dalla 1.5.0, opzione nella scheda Google Tag Manager, spenta di default, visibile solo se il plugin è attivo): pixel e Conversions API restano fermi finché il visitatore non accetta la categoria Marketing e si fermano di nuovo alla revoca. Funziona anche con la cache di pagina: lo stato iniziale lo scrive uno script in testa all'head, e le pagine generate per chi ha accettato non vengono salvate nella cache condivisa. Toglie anche il pixel `<noscript>`. Provata con la 3.7.10. Dopo averla accesa: togli eventuale codice equivalente dal functions.php e classifica come essenziale il cookie `wc_facebook_signals_state` in GetTerms. Gli acquisti confermati al server solo dal gestore di pagamento, senza il browser del cliente, non vengono inviati dalla Conversions API: il consenso in quel momento non è leggibile.
 - **Elenco dei cookie sotto la Cookie Policy** (scheda Policy, attivo di default, dalla 1.4.5): la Cookie Policy di GetTerms descrive solo le categorie, mentre l'elenco dei singoli cookie sta nel pannello preferenze del banner. Il plugin legge gli stessi dati che usa il banner (cookie e altro archivio del sito classificati in *Cookie Management*, con le intestazioni nella lingua del banner) e li mostra in una tabella sotto lo shortcode della Cookie Policy, divisi per categoria con nome, descrizione, piattaforma e durata, più il pulsante «Gestisci le preferenze sui cookie» che riapre il pannello del banner. Si aggiorna da solo a ogni scansione. Per metterlo altrove: `[mb_getterms_cookie_list]`. Le descrizioni dei cookie arrivano da GetTerms in inglese.
+- **Testi legali con lo stile del sito** (dalla 1.6.0, scheda Policy, **acceso di default**): GetTerms impone il carattere `sans-serif` e titoli molto grandi; con l'opzione accesa le policy usano carattere e titoli del tema. Dimensioni H1–H4 facoltative. Classi e attributi del riquadro non cambiano, quindi i CSS già scritti nei temi figli continuano a valere.
+- **Nascondi il titolo della policy** (dalla 1.6.0, scheda Policy, spento di default): evita il doppio titolo quando la pagina ha già il suo. Vale per Privacy e Cookie Policy; i Termini lo tengono, perché di solito stanno sotto i dati aziendali. Caso per caso: `[mb_getterms_policy type="privacy" titolo="no"]` oppure `titolo="si"`.
+- **Svuotamento della cache** (dalla 1.6.0): se salvi un'impostazione che cambia il sito, il plugin svuota la cache di SiteGround, WP Rocket e LiteSpeed. Con altri sistemi va svuotata a mano.
 - **Avvisi di doppio GTM** (dalla 1.4.7): gli avvisi su altri CMP compaiono sempre; quelli su GTM solo se la homepage carica davvero GTM o gtag più di una volta (verifica in cache per 12 ore, rifatta quando cambiano impostazioni o plugin). WPCode e Header Footer Code Manager non danno più avviso solo perché sono attivi: il plugin legge gli snippet attivi e segnala per nome quelli che contengono GTM o gtag. Se la homepage non si può scaricare, valgono gli avvisi basati sui plugin. Limite: si controlla solo la homepage.
 - **gtag.js di plugin noti** (dalla 1.4.8): il gtag inserito da Google for WooCommerce (conversione acquisto AW-…) o da Site Kit non conta più come doppio caricamento; in Diagnostica compare come informazione, con il promemoria di non avere la stessa conversione anche in GTM. Gli altri gtag.js fuori da GTM danno un avviso separato da quello del doppio GTM, con l'ID. Un gtag voluto si dichiara con il filtro `mb_gt_expected_gtag_ids` (array ID => descrizione).
 - **Lingua inglese** (dalla 1.4.8): in modalità "lingua del sito", se GetTerms non ha la variante esatta (es. en_GB) si usa en-us o en-gb prima delle altre. Dalla 1.4.10, per en_GB si usa la variante che GetTerms chiama «English (UK)» (codice en_au).
@@ -35,6 +42,31 @@ Plugin WordPress leggero per installare il CMP **GetTerms** senza il plugin uffi
 - **Resta attivo dopo gli aggiornamenti**: se WordPress lo disattiva durante l'aggiornamento, il plugin si riattiva da solo (dalla 1.1.0 in poi; l'aggiornamento *alla* 1.1.0 parte ancora dal codice 1.0.1).
 
 Finché non spunti **Attiva sul sito**, il plugin non stampa nulla: puoi configurarlo in anticipo senza toccare il sito.
+
+## Personalizzare dal tema
+
+Prima di scrivere codice guarda le opzioni della scheda Aspetto: dalla 1.6.0 coprono quasi tutto.
+
+**Variabili CSS** (si impostano nel CSS del tema, su `html` o `body`, e attraversano lo Shadow DOM del banner):
+
+| Variabile | Effetto |
+|---|---|
+| `--mb-gt-offset-bottom` | alza il pulsante preferenze e il banner quando sono in basso, ad esempio sopra una barra fissa |
+| `--mb-gt-offset-top` | li abbassa quando sono in alto, ad esempio sotto una testata fissa |
+| `--mb-gt-banner-y`, `--mb-gt-banner-x` | sostituiscono le distanze del banner impostate nel pannello (accettano anche `clamp()`) |
+
+```css
+/* Su telefono c'è una barra fissa alta 50px: pulsante cookie e banner salgono sopra */
+@media (max-width:600px){ html{ --mb-gt-offset-bottom:50px } }
+```
+
+**Filtro `mb_gt_widget_css`** (PHP, functions.php del tema figlio): aggiunge CSS dentro il banner, che il CSS del sito non raggiunge. Il CSS aggiunto in coda vince: dalla 1.6.0 gli stili del plugin per posizione e misure non usano `!important` e hanno la stessa specificità di quelli di GetTerms. Le regole già scritte con `!important` continuano a valere.
+
+## Aggiornare dalla 1.5.0 alla 1.6.0
+
+- Opzioni, shortcode, filtri, classi e ID restano gli stessi. La vecchia «Distanza dal basso» viene convertita da sola e il banner resta dov'era.
+- Cambia una sola cosa visibile: le pagine delle policy prendono carattere e titoli del tema. Controllale dopo l'aggiornamento; per tornare come prima spegni *Policy → Carattere e titoli del tema*.
+- Se il tema figlio contiene codice per spostare il banner o per il carattere delle policy, può essere tolto dopo aver impostato le opzioni equivalenti: una cosa alla volta, verificando desktop e telefono.
 
 ## Procedura di lavoro (skill)
 
@@ -93,4 +125,7 @@ Il repository deve restare **pubblico**. Se diventasse privato, servirebbe un to
 - Content Security Policy rigida con nonce: il plugin non aggiunge nonce, quindi va usato l'embed manuale.
 - Filtri disponibili:
   - `mb_gt_should_output` (bool) disattiva l'output su richieste specifiche;
-  - `mb_gt_lang` (string) forza la lingua.
+  - `mb_gt_lang` (string) forza la lingua;
+  - `mb_gt_widget_css` (string) CSS inserito nel banner;
+  - `mb_gt_policy_link_map` (array) indirizzi delle policy nel banner;
+  - `mb_gt_expected_gtag_ids` (array) gtag voluti fuori da GTM.

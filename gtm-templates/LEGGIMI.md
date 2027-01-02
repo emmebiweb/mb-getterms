@@ -67,7 +67,7 @@ Un trattino `-` spegne i tag che usano quella costante.
   - Meta ViewContent, AddToCart, InitiateCheckout, AddPaymentInfo e Purchase.
 
 ## Consenso
-- I tag Google partono in **modalità avanzata** di Consent Mode: senza consenso inviano ping anonimi per la modellazione e si aggiornano da soli quando l'utente accetta.
+- I tag Google partono in **modalità avanzata** di Consent Mode: senza consenso inviano segnali senza cookie (ora, browser, pagina di provenienza) per la modellazione e si aggiornano da soli quando l'utente accetta.
 - Meta richiede `ad_storage`.
 
 ## In Google Ads (consigliato)
@@ -135,8 +135,10 @@ Entrambe includono:
 - **Banner**: nel plugin mB, scheda **Policy**, scegli le pagine del sito per i link del banner.
 - **Pulsante preferenze** (plugin mB, scheda Aspetto): *Personalizzato*, quadrato 40×40, colore del brand, lato sinistro, 90 px dal basso, così resta sopra la barra di navigazione su mobile.
 - **Pulsante preferenze solo in home** (plugin mB 1.4.6, scheda Aspetto → *Pagine*): se il cliente vuole il pulsante solo in home, attiva l'opzione e aggiungi al menu del footer un link personalizzato «Preferenze cookie» con URL `#preferenze-cookie` (oppure `[mb_getterms_preferences_link]`): da ogni pagina deve restare possibile cambiare la scelta.
+- **Posizione e misure del banner** (plugin mB 1.6.0, scheda Aspetto → *Banner*): alto/basso, lato, distanze per desktop/tablet/telefono, posizione diversa in home o in pagine scelte, versione compatta.
+- **Testi legali** (plugin mB 1.6.0, scheda Policy): carattere e titoli del tema (acceso di default) e «Nascondi il titolo della policy» se la pagina ha già il suo titolo.
 - **Angoli del banner** (plugin mB 1.4.6, scheda Aspetto → *Banner*): 0 per un banner squadrato come i pulsanti.
-- **Pulsante WhatsApp o chat in basso a sinistra**: alzalo sopra il banner con un CSS aggiuntivo (Aspetto → Personalizza → CSS aggiuntivo), ad es. `bottom:220px` su desktop e `250px` su mobile. In alternativa usa *Distanza dal basso* nel plugin per alzare il banner.
+- **Pulsante WhatsApp o chat in basso a sinistra**: alzalo sopra il banner con un CSS aggiuntivo (Aspetto → Personalizza → CSS aggiuntivo), ad es. `bottom:220px` su desktop e `250px` su mobile. In alternativa aumenta la distanza dal bordo del banner nel plugin (Aspetto → *Banner* → Posizione).
 
 ---
 
@@ -149,6 +151,6 @@ Entrambe includono:
 5. **Redirect 301** delle vecchie pagine verso la nuova, **una regola per lingua** (con TranslatePress gli URL tradotti sono diversi), poi pagine nel cestino. Anche se non risultano indicizzate: costano nulla e coprono link e preferiti vecchi.
 6. **Siti multilingua**: plugin con lingua che segue la pagina. GetTerms ha le policy native in IT, EN, FR, DE, ES; per le altre lingue (RU, AR, CS, RO, PL…) il plugin userebbe la lingua predefinita (italiano): imposta l'inglese con il filtro `mb_gt_lang` nel functions.php del tema figlio. TranslatePress non traduce le policy GetTerms.
 7. **Consenso nei form** (Gravity Forms ecc.), testo standard: «Confermo di aver letto l'[informativa sulla privacy](/pagina-policy/) e autorizzo il trattamento dei miei dati personali, nel rispetto della normativa vigente, per dare seguito alla mia richiesta.» (niente riferimenti alla legge 196/03, link relativo così segue la lingua).
-8. **Pulsante preferenze** sopra barre fisse (CTA, torna su): usa il filtro `mb_gt_widget_css` nel functions.php del tema figlio (il widget è in Shadow DOM; le variabili CSS impostate sul body lo attraversano).
+8. **Pulsante preferenze** sopra barre fisse (CTA, torna su): imposta `--mb-gt-offset-bottom` nel CSS del tema figlio (plugin mB 1.6.0); pulsante e banner salgono insieme. Il filtro `mb_gt_widget_css` nel functions.php resta disponibile per tutto ciò che le opzioni non coprono (il widget è in Shadow DOM).
 9. **Pulizia Complianz** solo dopo la verifica e con l'ok: tabelle `{prefix}cmplz_*`, opzioni `cmplz%`/`complianz%`/`%_cmplz_%`, postmeta `%cmplz%`, i 3 cron `cmplz_every_*`, cartella `uploads/complianz`, CSS del tema con `cmplz`, svuotamento cache. Attenzione: la query sui postmeta `%cmplz%` cancella anche eventuali copie di sicurezza con "cmplz" nel nome: chiamale in altro modo.
 10. **Scansione GetTerms** e sistemazione dei cookie come al punto 11 di "Duplicare per un cliente".

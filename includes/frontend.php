@@ -238,6 +238,7 @@ function mb_gt_reopen_button_css() {
 	$icon_size = (int) round( min( $w, $h ) * 0.56 );
 	$side      = 'right' === $s['btn_side'] ? 'right' : 'left';
 	$other     = 'right' === $side ? 'left' : 'right';
+	$top       = 'top' === $s['btn_vside'];
 	$x         = (int) $s['btn_offset_x'];
 	$y         = (int) $s['btn_offset_y'];
 	$bg        = sanitize_hex_color( $s['btn_bg'] ) ? $s['btn_bg'] : '#003a70';
@@ -245,14 +246,22 @@ function mb_gt_reopen_button_css() {
 	$icon_col  = sanitize_hex_color( $s['btn_icon'] ) ? $s['btn_icon'] : '#ffffff';
 	$mask      = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5zm-3.5 7A1.5 1.5 0 1 1 7 10.5 1.5 1.5 0 0 1 8.5 9zm-1 6A1.5 1.5 0 1 1 6 16.5 1.5 1.5 0 0 1 7.5 15zm6 2a1.5 1.5 0 1 1-1.5 1.5 1.5 1.5 0 0 1 1.5-1.5zm3-4a1 1 0 1 1-1 1 1 1 0 0 1 1-1z'/%3E%3C/svg%3E\") center/contain no-repeat";
 
-	return '.gt-cookie-reopen-btn{' . $side . ':' . $x . 'px!important;' . $other . ':auto!important;bottom:' . $y . 'px!important;top:auto!important;'
-		. 'width:' . $w . 'px!important;height:' . $h . 'px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;'
-		. 'border-radius:' . ( $round ? '50%' : '0' ) . '!important;background:' . $bg . '!important;box-shadow:none!important;transform:none!important;'
-		. 'display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;transition:background-color .2s!important}'
-		. '.gt-cookie-reopen-btn svg{display:none!important}'
-		. '.gt-cookie-reopen-btn::before{content:"";display:block;width:' . $icon_size . 'px;height:' . $icon_size . 'px;background:' . $icon_col . ';-webkit-mask:' . $mask . ';mask:' . $mask . '}'
-		. '.gt-cookie-reopen-btn:hover,.gt-cookie-reopen-btn:focus-visible{background:' . $bg_hover . '!important}'
-		. '.gt-cookie-reopen-btn:focus-visible{outline:2px solid ' . $icon_col . '!important;outline-offset:-4px!important}';
+	$btn       = '.gt-cookie-widget-wrapper .gt-cookie-reopen-btn';
+
+	// Si alza (o si abbassa) con le barre fisse del tema e, in alto, resta sotto la barra di amministrazione.
+	$edge = $top
+		? 'top:calc(' . $y . 'px + var(--wp-admin--admin-bar--height,0px) + var(--mb-gt-offset-top,0px));bottom:auto;'
+		: 'bottom:calc(' . $y . 'px + var(--mb-gt-offset-bottom,0px));top:auto;';
+
+	return $btn . '{' . $side . ':' . $x . 'px;' . $other . ':auto;' . $edge
+		. 'width:' . $w . 'px;height:' . $h . 'px;min-width:0;min-height:0;padding:0;margin:0;border:0;'
+		. 'border-radius:' . ( $round ? '50%' : '0' ) . ';background:' . $bg . ';box-shadow:none;'
+		. 'display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s,bottom .3s,top .3s}'
+		. $btn . ' svg{display:none}'
+		. $btn . '::before{content:"";display:block;width:' . $icon_size . 'px;height:' . $icon_size . 'px;background:' . $icon_col . ';-webkit-mask:' . $mask . ';mask:' . $mask . '}'
+		. $btn . ':hover,' . $btn . ':focus-visible{background:' . $bg_hover . '}'
+		. $btn . ':focus-visible{outline:2px solid ' . $icon_col . ';outline-offset:-4px}'
+		. '@media (prefers-reduced-motion:reduce){' . $btn . '{transition:none}}';
 }
 
 /**
@@ -264,23 +273,27 @@ function mb_gt_widget_css() {
 	$css = '';
 	if ( 'custom' === mb_gt_get( 'btn_style' ) ) {
 		$css .= mb_gt_reopen_button_css();
+	} else {
+		$css .= '.gt-cookie-reopen-btn{bottom:calc(var(--gt-cookie-reopen-btn-bottom,var(--gt-screen-margin)) + var(--mb-gt-offset-bottom,0px))}';
 	}
+	$css   .= mb_gt_banner_css();
 	$radius = mb_gt_get( 'btns_radius' );
 	if ( '' !== $radius && null !== $radius ) {
 		$r    = max( 0, min( 100, (int) $radius ) ) . 'px';
-		$css .= '.gt-cookie-widget .gt-cookie-widget__button,.gt-cookie-widget .gt-cookie-widget__button__pill-button,'
-			. '.gt-cookie-dialog .gt-cookie-dialog__button,.gt-cookie-dialog .gt-cookie-dialog__button--pill{border-radius:' . $r . '!important}';
+		$css .= '.gt-cookie-widget .gt-cookie-widget__button,.gt-cookie-dialog .gt-cookie-dialog__button{border-radius:' . $r . '}'
+			// Solo qui serve !important: lo usa già GetTerms per i pulsanti a pillola.
+			. '.gt-cookie-widget .gt-cookie-widget__button__pill-button,.gt-cookie-dialog .gt-cookie-dialog__button--pill{border-radius:' . $r . '!important}';
 	}
 	$bradius = mb_gt_get( 'banner_radius' );
 	if ( '' !== $bradius && null !== $bradius ) {
-		$css .= '.gt-cookie-widget:not(.gt-cookie-widget--banner),.gt-cookie-dialog .gt-cookie-dialog__modal{border-radius:' . max( 0, min( 60, (int) $bradius ) ) . 'px!important}';
+		$css .= '.gt-cookie-widget:where(:not(.gt-cookie-widget--banner)),.gt-cookie-dialog .gt-cookie-dialog__modal{border-radius:' . max( 0, min( 60, (int) $bradius ) ) . 'px}';
 	}
 	if ( mb_gt_get( 'btn_home_only' ) && ! is_front_page() ) {
-		$css .= '.gt-cookie-reopen-btn{display:none!important}';
+		$css .= '.gt-cookie-widget-wrapper .gt-cookie-reopen-btn{display:none}';
 	}
-	$offset = mb_gt_get( 'banner_offset_y' );
-	if ( '' !== $offset && null !== $offset ) {
-		$css .= '.gt-cookie-widget:not(.gt-cookie-widget--banner){bottom:' . max( 0, min( 400, (int) $offset ) ) . 'px!important}';
+	if ( mb_gt_get( 'btn_phone_hide' ) ) {
+		// L'attributo lo mette lo script solo se nella pagina c'è davvero un link «Preferenze cookie».
+		$css .= '@media (max-width:600px){:host([data-mb-gt-link]) .gt-cookie-widget-wrapper .gt-cookie-reopen-btn{display:none}}';
 	}
 	return (string) apply_filters( 'mb_gt_widget_css', $css );
 }
@@ -323,6 +336,7 @@ function mb_gt_print_reopen_button() {
 		array(
 			'css'   => $css,
 			'links' => (object) $links,
+			'hide'  => mb_gt_get( 'btn_phone_hide' ) ? 1 : 0,
 		)
 	);
 	// phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript
@@ -333,6 +347,7 @@ function mb_gt_print_reopen_button() {
 		. 'var as=sr.querySelectorAll("a[href]");for(var i=0;i<as.length;i++){var a=as[i],h=a.getAttribute("href");'
 		. 'for(var t in c.links){if(RE[t]&&RE[t].test(h)){a.setAttribute("href",c.links[t]);a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}}}}'
 		. 'function apply(host){var sr=host&&host.shadowRoot;if(!sr)return false;fix(sr);'
+		. 'if(c.hide&&document.querySelector("a[href$=\"#preferenze-cookie\" i],a[href$=\"#cookie-preferences\" i]"))host.setAttribute("data-mb-gt-link","");'
 		. 'if(!host.__mbGtObs){host.__mbGtObs=new MutationObserver(function(){fix(sr);});host.__mbGtObs.observe(sr,{childList:true,subtree:true});}return true;}'
 		// Il widget può ricreare il suo contenitore (es. temi che ritardano il JS e rilanciano gli eventi di caricamento):
 		// l'osservatore resta attivo e personalizza ogni nuovo cookie-widget-wrapper.
@@ -427,9 +442,10 @@ add_action(
  *
  * @param string $policy privacy | cookie(s) | terms | tos | aup | ...
  * @param string $lang   Codice lingua (vuoto = lingua del banner).
+ * @param string $title  Titolo della policy: si | no (vuoto = opzione della scheda Policy).
  * @return string
  */
-function mb_gt_policy_markup( $policy, $lang = '' ) {
+function mb_gt_policy_markup( $policy, $lang = '', $title = '' ) {
 	$token = mb_gt_get( 'token' );
 	if ( ! $token ) {
 		return current_user_can( 'manage_options' )
@@ -454,7 +470,7 @@ function mb_gt_policy_markup( $policy, $lang = '' ) {
 
 	mb_gt_enqueue_document_embed();
 
-	$html = '<div class="getterms-document-embed" data-getterms="' . esc_attr( $token ) . '" data-getterms-document="' . esc_attr( $policy ) . '" data-getterms-lang="' . esc_attr( $lang ) . '" data-getterms-mode="direct" data-getterms-env="https://gettermscdn.com"></div>';
+	$html = '<div class="getterms-document-embed" data-getterms="' . esc_attr( $token ) . '" data-getterms-document="' . esc_attr( $policy ) . '" data-getterms-lang="' . esc_attr( $lang ) . '" data-getterms-mode="direct" data-getterms-env="https://gettermscdn.com"' . ( mb_gt_hide_policy_title( $policy, $title ) ? ' data-mb-gt-title="no"' : '' ) . '></div>';
 
 	// Sotto la Cookie Policy: elenco dei cookie del banner + pulsante preferenze.
 	if ( 'cookie' === $policy && mb_gt_get( 'cookie_list' ) && function_exists( 'mb_gt_cookie_list_markup' ) ) {
@@ -471,13 +487,14 @@ add_shortcode(
 	function ( $atts ) {
 		$atts = shortcode_atts(
 			array(
-				'type' => 'privacy',
-				'lang' => '',
+				'type'   => 'privacy',
+				'lang'   => '',
+				'titolo' => '',
 			),
 			$atts,
 			'mb_getterms_policy'
 		);
-		return mb_gt_policy_markup( $atts['type'], $atts['lang'] );
+		return mb_gt_policy_markup( $atts['type'], $atts['lang'], $atts['titolo'] );
 	}
 );
 

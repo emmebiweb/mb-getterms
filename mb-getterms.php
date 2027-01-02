@@ -3,7 +3,7 @@
  * Plugin Name:       mB GetTerms Consent
  * Plugin URI:        https://github.com/emmebiweb/mb-getterms
  * Description:       Installa il CMP GetTerms (blocker + banner) come primo script dell'head, seguito da Google Tag Manager, più le policy GetTerms via shortcode. Alternativa leggera al plugin ufficiale, pensata per Google Consent Mode gestito in GTM.
- * Version:           1.5.0
+ * Version:           1.6.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            mB
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MB_GT_VERSION', '1.5.0' );
+define( 'MB_GT_VERSION', '1.6.0' );
 define( 'MB_GT_FILE', __FILE__ );
 define( 'MB_GT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MB_GT_URL', plugin_dir_url( __FILE__ ) );
@@ -40,7 +40,7 @@ if ( ! defined( 'MB_GT_GITHUB_REPO' ) ) {
  * @return array
  */
 function mb_gt_defaults() {
-	return array(
+	return mb_gt_position_defaults() + array(
 		// Stato generale: finché è 0 il plugin non stampa nulla sul sito.
 		'enabled'          => 0,
 		// Dati GetTerms (da token o da embed code).
@@ -68,19 +68,36 @@ function mb_gt_defaults() {
 		'btn_width'        => 40,
 		'btn_height'       => 40,
 		'btn_side'         => 'left',     // left | right.
+		'btn_vside'        => 'bottom',   // bottom | top.
 		'btn_offset_x'     => 0,
 		'btn_offset_y'     => 20,
 		// Mostra il pulsante preferenze solo in home (altrove si usa il link "#preferenze-cookie").
 		'btn_home_only'    => 0,
 		// Raggio angoli dei pulsanti nel banner e nella finestra preferenze ('' = originale).
 		'btns_radius'      => '',
-		// Distanza del banner (card/pill/popup) dal fondo della pagina, in px ('' = originale).
-		'banner_offset_y'  => '',
+		// Nasconde il pulsante su telefono se nella pagina c'è un link "#preferenze-cookie".
+		'btn_phone_hide'   => 0,
+		// Posizione alternativa del banner (home e/o pagine scelte). Le posizioni sono in mb_gt_position_defaults().
+		'alt_banner'       => 0,
+		'alt_home'         => 1,
+		'alt_pages'        => array(),
+		// Banner compatto ('' = come in GetTerms).
+		'banner_max_width'  => '',
+		'banner_padding'    => '',
+		'banner_btn_height' => '',
+		'banner_btn_row'    => 0,
 		// Raggio degli angoli del banner (card/pill/popup) e della finestra preferenze ('' = originale).
 		'banner_radius'    => '',
 		// Pagine del sito a cui indirizzare i link delle policy nel banner (0 = pagina GetTerms).
 		'policy_cookie_page'  => 0,
 		'policy_privacy_page' => 0,
+		// Testi legali: carattere e titoli del tema, misure facoltative dei titoli, titolo nascosto.
+		'policy_theme_style'  => 1,
+		'policy_hide_title'   => 0,
+		'policy_h1'           => '',
+		'policy_h2'           => '',
+		'policy_h3'           => '',
+		'policy_h4'           => '',
 		// Completa view_item_list di GTM4WP per le griglie prodotti dei temi.
 		'gtm4wp_lists'        => 0,
 		// Collega il consenso Marketing a Facebook for WooCommerce (pixel e Conversions API).
@@ -98,7 +115,7 @@ function mb_gt_defaults() {
  */
 function mb_gt_get( $key = null ) {
 	$saved = get_option( MB_GT_OPTION, array() );
-	$all   = array_merge( mb_gt_defaults(), is_array( $saved ) ? $saved : array() );
+	$all   = array_merge( mb_gt_defaults(), is_array( $saved ) ? mb_gt_migrate_settings( $saved ) : array() );
 	if ( null === $key ) {
 		return $all;
 	}
@@ -124,6 +141,7 @@ function mb_gt_norm_lang( $lang ) {
 	return strtolower( str_replace( '_', '-', trim( (string) $lang ) ) );
 }
 
+require_once MB_GT_DIR . 'includes/appearance.php';
 require_once MB_GT_DIR . 'includes/sync.php';
 require_once MB_GT_DIR . 'includes/frontend.php';
 require_once MB_GT_DIR . 'includes/updater.php';
