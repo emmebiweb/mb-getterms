@@ -246,14 +246,16 @@ function mb_gt_reopen_button_css() {
 	$icon_col  = sanitize_hex_color( $s['btn_icon'] ) ? $s['btn_icon'] : '#ffffff';
 	$mask      = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5zm-3.5 7A1.5 1.5 0 1 1 7 10.5 1.5 1.5 0 0 1 8.5 9zm-1 6A1.5 1.5 0 1 1 6 16.5 1.5 1.5 0 0 1 7.5 15zm6 2a1.5 1.5 0 1 1-1.5 1.5 1.5 1.5 0 0 1 1.5-1.5zm3-4a1 1 0 1 1-1 1 1 1 0 0 1 1-1z'/%3E%3C/svg%3E\") center/contain no-repeat";
 
-	$btn       = '.gt-cookie-widget-wrapper .gt-cookie-reopen-btn';
+	// Specificità minima: una regola del tema su .gt-cookie-reopen-btn (filtro mb_gt_widget_css) vince senza !important.
+	$btn       = ':where(.gt-cookie-widget-wrapper) .gt-cookie-reopen-btn';
 
 	// Si alza (o si abbassa) con le barre fisse del tema e, in alto, resta sotto la barra di amministrazione.
 	$edge = $top
 		? 'top:calc(' . $y . 'px + var(--wp-admin--admin-bar--height,0px) + var(--mb-gt-offset-top,0px));bottom:auto;'
 		: 'bottom:calc(' . $y . 'px + var(--mb-gt-offset-bottom,0px));top:auto;';
 
-	return $btn . '{' . $side . ':' . $x . 'px;' . $other . ':auto;' . $edge
+	// Il lato va anche nelle variabili di GetTerms: la sua regola per il pulsante a destra è più forte della nostra.
+	return $btn . '{' . $side . ':' . $x . 'px;' . $other . ':auto;--gt-cookie-reopen-btn-' . $side . ':' . $x . 'px;--gt-cookie-reopen-btn-' . $other . ':auto;' . $edge
 		. 'width:' . $w . 'px;height:' . $h . 'px;min-width:0;min-height:0;padding:0;margin:0;border:0;'
 		. 'border-radius:' . ( $round ? '50%' : '0' ) . ';background:' . $bg . ';box-shadow:none;'
 		. 'display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s,bottom .3s,top .3s}'

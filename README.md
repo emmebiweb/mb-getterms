@@ -60,7 +60,7 @@ Prima di scrivere codice guarda le opzioni della scheda Aspetto: dalla 1.6.0 cop
 @media (max-width:600px){ html{ --mb-gt-offset-bottom:50px } }
 ```
 
-**Filtro `mb_gt_widget_css`** (PHP, functions.php del tema figlio): aggiunge CSS dentro il banner, che il CSS del sito non raggiunge. Il CSS aggiunto in coda vince: dalla 1.6.0 gli stili del plugin per posizione e misure non usano `!important` e hanno la stessa specificità di quelli di GetTerms. Le regole già scritte con `!important` continuano a valere.
+**Filtro `mb_gt_widget_css`** (PHP, functions.php del tema figlio): aggiunge CSS dentro il banner, che il CSS del sito non raggiunge. Il CSS aggiunto in coda vince: gli stili del plugin per posizione, misure (dalla 1.6.0) e pulsante preferenze (dalla 1.6.1) non usano `!important` e hanno una specificità bassa, quindi basta scrivere la regola sulla classe, ad esempio `.gt-cookie-reopen-btn{…}`. Le regole già scritte con `!important` continuano a valere.
 
 ## Aggiornare dalla 1.5.0 alla 1.6.0
 
